@@ -109,7 +109,7 @@ After that you're in _gdb_. To find your way, look in _Linux_ instructions.
 
 By default, _MSYS2_ installs libraries and tools in the ``C:\Msys2\MinGW64\bin`` folder. Add it to the ``PATH`` environment variable, so that all applications can find the tools:
 
-<a href="https://cdncontribute.geeksforgeeks.org/wp-content/uploads/install-windows-10-mingw-visual-studio-cpp.png"><img src="https://cdncontribute.geeksforgeeks.org/wp-content/uploads/install-windows-10-mingw-visual-studio-cpp.png" alt="" width="2216" height="1600" class="size-full wp-image-730659" /></a>
+![Configure environment variables to use MinGW tools from Windows terminal](https://raw.githubusercontent.com/raspberry-cpp-tutorials/images/master/install-windows-10-mingw-configure-environment.png)
 
 Once you're done, you can open the _Windows_ command line, and verify if the same tools are available from it:
 ```Bash
