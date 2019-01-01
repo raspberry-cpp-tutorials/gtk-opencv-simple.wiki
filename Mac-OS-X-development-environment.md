@@ -12,8 +12,7 @@ In _Mac OS X_ world, the default IDE is _Xcode_. When you have a Mac it is free.
  * Get it or update it.</li>
  * At first launch, it will propose to install more things. Accept them.</li>
 
-
-<img src="https://cdncontribute.geeksforgeeks.org/wp-content/uploads/mac-os-x-cpp-xcode.png" alt="" width="100%" class="alignnone size-full wp-image-684718" />
+![Install XCode from the App store](https://raw.githubusercontent.com/raspberry-cpp-tutorials/images/master/mac-os-x-cpp-xcode.png)
 
 # Homebrew
 
@@ -138,7 +137,7 @@ cmake -GXcode ../src/
 
 Open _Xcode_, go to the main menu and _File_ &rarr; _Open..._, and look for the ``rascam.xcodeproj`` file:
 
-<a href="https://cdncontribute.geeksforgeeks.org/wp-content/uploads/xcode-open-cmake-project.png"><img src="https://cdncontribute.geeksforgeeks.org/wp-content/uploads/xcode-open-cmake-project.png" alt="" width="1604" height="904" class="aligncenter size-full wp-image-770284" /></a>
+![Open a cmake project from XCode](https://raw.githubusercontent.com/raspberry-cpp-tutorials/images/master/xcode-open-cmake-project.png)
 
 The project will load:
 
@@ -148,8 +147,7 @@ The project will load:
  * Launch the application by clicking on the triangle button.</li>
  * If all goes well, you should find yourself debugging in the selected line.</li>
 
-
-<a href="https://cdncontribute.geeksforgeeks.org/wp-content/uploads/xcode-open-launch-debug-cmake-project.png"><img src="https://cdncontribute.geeksforgeeks.org/wp-content/uploads/xcode-open-launch-debug-cmake-project.png" alt="" width="2804" height="1112" class="aligncenter size-full wp-image-770371" /></a>
+![Compile and debug a CMake project from XCode ](https://raw.githubusercontent.com/raspberry-cpp-tutorials/images/master/mac-os-x-xcode-cpp-debug-cmake-project.jpg)
 
 # Troubleshooting
 
