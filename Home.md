@@ -19,7 +19,8 @@ I'm using the following technical stack:
 
 # Installing your Development environment
 
-The first thing you need is a working development environment. I've tried the three majors, _Mac OS X_, _Windows_ and _Linux_. _Linux_ instructions also apply to _Raspberry_.
+The first thing you need is a working development environment. I've tried the three majors:
+*  _Mac OS X_, _Windows_ and _Linux_. _Linux_ instructions also apply to _Raspberry_.
 
 ## Development environment for Mac OS
 
