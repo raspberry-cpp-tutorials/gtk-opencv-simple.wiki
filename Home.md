@@ -196,7 +196,7 @@ The two first methods are the constructor and the destructor. As said before, co
 Whenever an instance is destroyed, the class destructor is called to perform all needed clean up tasks. This destructor has two important modifiers:
 
  * ``virtual`` means that, in case of inheritance, the method called will be that of the dynamic type. Read more about [what is dynamic type of object](https://stackoverflow.com/questions/7649649/what-is-dynamic-type-of-object), [virtual functions](https://www.ibm.com/support/knowledgecenter/en/ssw_ibm_i_72/rzarg/cplr139.htm), and why most of the time it is a good idea to have [virtual destructors](https://www.geeksforgeeks.org/virtual-destructor/).
- * ``default`` means that we define this destructor to have a default implementation. The default implementation of a destructor is able to deallocate all defined members of the class, which are ``m_box``, ``m_button``, ``m_label1`` and ``m_label2`` (code&gt;buttonClick</code> is a method therefore it does not need allocation or deallocation). By specifying the default implementation, we spare ourselves the need to define the destructor.
+ * ``default`` means that we define this destructor to have a default implementation. The default implementation of a destructor is able to deallocate all defined members of the class, which are ``m_box``, ``m_button``, ``m_label1`` and ``m_label2`` (code>buttonClick</code> is a method therefore it does not need allocation or deallocation). By specifying the default implementation, we spare ourselves the need to define the destructor.
 
 
 The memory model of _C++_ has no [garbage collector](https://en.wikipedia.org/wiki/Garbage_collection_(computer_science)). Reserving and freeing memory is relies on the presence of class constructors and destructors and on a strategy called [Resource Acquisition Is Initialisation, or RAII](https://www.tomdalling.com/blog/software-design/resource-acquisition-is-initialisation-raii-explained/).
@@ -247,7 +247,7 @@ void MainWindow::buttonClick() {
 
 The full name of the constructor is ``MainWindow::MainWindow``, meaning it is the function called ``MainWindow`` (the name of the constructor is the same as the class) that belongs to the class ``MainWindow``. It takes ``width`` and ``height`` as parameters, and starts by calling the constructors of all declared members (read more about [constructor member initialiser lists](https://www.learncpp.com/cpp-tutorial/8-5a-constructor-member-initializer-lists/)).
 
-Then we set the window's default size by calling ``[this-&gt;set_default_size](https://developer.gnome.org/gtk3/stable/GtkWindow.html#gtk-window-set-default-size)``. The <a href="https://www.geeksforgeeks.org/this-pointer-in-c/">``this`` is a pointer to the current class instance</a>. As it is a pointer, we use ``-&gt;`` to access its members. As class ``MainWindow`` extends ``Gtk::Window``, this instance contain all public or protected members of this class and those of the the parent class. This is called <a href="https://www.geeksforgeeks.org/inheritance-in-c/" rel="noopener" target="_blank">inheritance</a>. The use of ``this`` pointer is actually optional, and the following snippet would also be valid:.
+Then we set the window's default size by calling ``[this->set_default_size](https://developer.gnome.org/gtk3/stable/GtkWindow.html#gtk-window-set-default-size)``. The <a href="https://www.geeksforgeeks.org/this-pointer-in-c/">``this`` is a pointer to the current class instance</a>. As it is a pointer, we use ``->`` to access its members. As class ``MainWindow`` extends ``Gtk::Window``, this instance contain all public or protected members of this class and those of the the parent class. This is called <a href="https://www.geeksforgeeks.org/inheritance-in-c/" rel="noopener" target="_blank">inheritance</a>. The use of ``this`` pointer is actually optional, and the following snippet would also be valid:.
 
 ```cpp
 // Configure this window (now, without the 'this'):
@@ -420,7 +420,7 @@ By default, the events are not captured. ``add_events(Gdk::KEY_PRESS_MASK)`` act
 
 The functions to toggle full screen are ``fullscreen()`` and ``unfullscreen()``, both belong to the ``Gtk::Window`` class (here we're omitting the ``this`` pointer). The documentation warns that [you shouldn’t assume the window is definitely full screen afterward, because other entities](https://developer.gnome.org/pygtk/stable/class-gtkwindow.html#method-gtkwindow--fullscreen) (e.g. the user or window manager) could toggle it on or off again, and not all window managers honor those requests. That's why we have added a ``probablyInFullScreen`` status, that conveys the possibility that window is not in the expected state.
 
-To exit the application we are not directly calling ``exit()``, instead we use ``get_application()-&gt;quit()`` to tell the _Gtk_ execution context to call ``exit``. It will, eventually, but first it is going to close all windows and open devices for us.
+To exit the application we are not directly calling ``exit()``, instead we use ``get_application()->quit()`` to tell the _Gtk_ execution context to call ``exit``. It will, eventually, but first it is going to close all windows and open devices for us.
 
 # Step 3 - Display camera capture - Rough way
 To capture images we're using _OpenCV_. If you just want to capture an image from the camera, you could use other libraries, but the final objective is to apply computer vision algorithms to the captured image. Hence, _OpenCV_ is the best alternative.
@@ -435,46 +435,46 @@ For security reasons, _Mac OS X_ forces applications to request user's permissio
 
 The procedure is to include a ``MacOSXBundleInfo.plist.in`` file, which is a template; some of the entries can be governed by properties in the ``CMakeLists.txt`` file, and others you can put yourself. The file is placed in ``src/res`` folder and has the following content:
 
-<pre>
-<?xml version="1.0" encoding="UTF-8"?&gt;
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC 
     "-//Apple Computer//DTD PLIST 1.0//EN" 
-    "http://www.apple.com/DTDs/PropertyList-1.0.dtd"&gt;
-<plist version="1.0"&gt;
-<dict&gt;
-    <key&gt;CFBundleDevelopmentRegion</key&gt;
-    <string&gt;English</string&gt;
-    <key&gt;CFBundleExecutable</key&gt;
-    <string&gt;${MACOSX_BUNDLE_EXECUTABLE_NAME}</string&gt;
-    <key&gt;CFBundleGetInfoString</key&gt;
-    <string&gt;${MACOSX_BUNDLE_INFO_STRING}</string&gt;
-    <key&gt;CFBundleIconFile</key&gt;
-    <string&gt;${MACOSX_BUNDLE_ICON_FILE}</string&gt;
-    <key&gt;CFBundleIdentifier</key&gt;
-    <string&gt;${MACOSX_BUNDLE_GUI_IDENTIFIER}</string&gt;
-    <key&gt;CFBundleInfoDictionaryVersion</key&gt;
-    <string&gt;6.0</string&gt;
-    <key&gt;CFBundleLongVersionString</key&gt;
-    <string&gt;${MACOSX_BUNDLE_LONG_VERSION_STRING}</string&gt;
-    <key&gt;CFBundleName</key&gt;
-    <string&gt;${MACOSX_BUNDLE_BUNDLE_NAME}</string&gt;
-    <key&gt;CFBundlePackageType</key&gt;
-    <string&gt;APPL</string&gt;
-    <key&gt;CFBundleShortVersionString</key&gt;
-    <string&gt;${MACOSX_BUNDLE_SHORT_VERSION_STRING}</string&gt;
-    <key&gt;CFBundleSignature</key&gt;
-    <string&gt;????</string&gt;
-    <key&gt;CFBundleVersion</key&gt;
-    <string&gt;${MACOSX_BUNDLE_BUNDLE_VERSION}</string&gt;
-    <key&gt;CSResourcesFileMapped</key&gt;
-    <true/&gt;
-    <key&gt;NSHumanReadableCopyright</key&gt;
-    <string&gt;${MACOSX_BUNDLE_COPYRIGHT}</string&gt;
-    <key&gt;NSCameraUsageDescription</key&gt;
-    <string&gt;This app requires to access your camera to retrieve images and perform the demo</string&gt;
-</dict&gt;
-</plist&gt;
-</pre>
+    "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>English</string>
+    <key>CFBundleExecutable</key>
+    <string>${MACOSX_BUNDLE_EXECUTABLE_NAME}</string>
+    <key>CFBundleGetInfoString</key>
+    <string>${MACOSX_BUNDLE_INFO_STRING}</string>
+    <key>CFBundleIconFile</key>
+    <string>${MACOSX_BUNDLE_ICON_FILE}</string>
+    <key>CFBundleIdentifier</key>
+    <string>${MACOSX_BUNDLE_GUI_IDENTIFIER}</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleLongVersionString</key>
+    <string>${MACOSX_BUNDLE_LONG_VERSION_STRING}</string>
+    <key>CFBundleName</key>
+    <string>${MACOSX_BUNDLE_BUNDLE_NAME}</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>${MACOSX_BUNDLE_SHORT_VERSION_STRING}</string>
+    <key>CFBundleSignature</key>
+    <string>????</string>
+    <key>CFBundleVersion</key>
+    <string>${MACOSX_BUNDLE_BUNDLE_VERSION}</string>
+    <key>CSResourcesFileMapped</key>
+    <true/>
+    <key>NSHumanReadableCopyright</key>
+    <string>${MACOSX_BUNDLE_COPYRIGHT}</string>
+    <key>NSCameraUsageDescription</key>
+    <string>This app requires to access your camera to retrieve images and perform the demo</string>
+</dict>
+</plist>
+```
 
 These are some of the resources I used to found out how to do bundles in _Mac OS X_:
 
