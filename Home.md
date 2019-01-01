@@ -36,20 +36,20 @@ There are several great articles that discuss about the best folder structure fo
 
 In this first stage (there is more on the second part of the article), I'm proposing a simplified folder structure. Projects having multiple executables and libraries need one folder per module, and the structure is much more complex. In this case, as there will be one single executable, I'm just having one root folder, called ``src`` and, in it, one folder for each type of file - sources, headers and resources.
 
-<pre>
-.gitignore  &lt;-- Ignore xcode, codeb, build folders.
-/src  &lt;----- All sources are here
-   CMakeList.txt  &lt;-- The CMake configuration file.
-      /cpp  &lt;----- Contains the C++ source files.
-      /hpp  &lt;----- Contains the C++ header files.
-      /res  &lt;----- Contains resource files.
-/build  &lt;----- Contains the temporary build files. 
+```
+.gitignore   <-- Ignore xcode, codeb, build folders.
+/src         <----- All sources are here
+   CMakeList.txt  <-- The CMake configuration file.
+      /cpp  <----- Contains the C++ source files.
+      /hpp  <----- Contains the C++ header files.
+      /res  <----- Contains resource files.
+/build  <----- Contains the temporary build files. 
                  Not under version control
-/xcode  &lt;----- Contains the XCode project.
+/xcode  <----- Contains the XCode project.
                  Not under version control.
-/codeb  &lt;----- Contains the Code::Blocks project. 
+/codeb  <----- Contains the Code::Blocks project. 
                  Not under version control. 
-</pre>
+```
 
 # Step 1 - A single-window application
 In this first step we build a very simple single-window application using _CMake_ to configure the project and _Gtk_ to display windows. Source code is available as master branch at: [https://github.com/cpp-tutorial/raspberry-cpp-gtk-opencv](https://github.com/cpp-tutorial/raspberry-cpp-gtk-opencv). To retrieve it:
@@ -58,7 +58,7 @@ In this first step we build a very simple single-window application using _CMake
 
 This is the _CMakeLists.txt_ that goes on the _src_ folder:
 
-<pre>
+```cmake
 # src/CMakeLists.txt
 cmake_minimum_required(VERSION 3.3 FATAL_ERROR)
 
@@ -102,7 +102,7 @@ target_include_directories(rascapp PRIVATE hpp)
 target_link_libraries(rascapp
    ${GTKMM_LIBRARIES}  
 )
-</pre>
+```
 
 Let's review the commands one by one:
 
@@ -131,8 +131,7 @@ All _C++_ executables need a ``main`` method as entry point. To launch a _GtK_ a
 ```cpp
 #include "main-window.hpp"
 
-int main(int argc, char* argv[])
-{
+int main(int argc, char* argv[]) {
     auto app
         = Gtk::Application::create(argc,
                                    argv,
@@ -160,13 +159,12 @@ In _Gtk_, all buttons, labels, checkboxes and elements that displays or interact
 
 Then, _gtkmm_ adds its own sauce:
 
-<blockquote>
-_gtkmm_ arranges widgets hierarchically, using containers. A Container widget contains other widgets. Most gtkmm widgets are containers. Windows, Notebook tabs, and Buttons are all container widgets. There are two flavours of containers: single-child containers, which are all descendants of Gtk::Bin, and multiple-child containers, which are descendants of Gtk::Container. Most widgets in gtkmm are descendants of Gtk::Bin, including Gtk::Window
+> _gtkmm_ arranges widgets hierarchically, using containers. A Container widget contains other widgets. Most gtkmm widgets are containers. Windows, Notebook tabs, and Buttons are all container widgets. There are two flavours of containers: single-child containers, which are all descendants of Gtk::Bin, and multiple-child containers, which are descendants of Gtk::Container. Most widgets in gtkmm are descendants of Gtk::Bin, including Gtk::Window
+>
+> See [_Gtkmm_ official documentation](https://developer.gnome.org/gtkmm-tutorial/stable/sec-multi-item-containers.html.en).
 
-See [_Gtkmm_ official documentation](https://developer.gnome.org/gtkmm-tutorial/stable/sec-multi-item-containers.html.en).
-</blockquote>
 
-<h3>``MainWindow`` class declaration - the header</h3>
+### ``MainWindow`` class declaration - the header
 
 ``class MainWindow : public Gtk::Window`` declares ``MainWindow`` as [a class](https://www.geeksforgeeks.org/c-classes-and-objects/), and as descendant of, or inheriting from, ``Gtk::Window``. The ``public`` modifier makes all public members of the ancestor to be also public members of the descendant. Public inheritance is the most usual way of extending a class (in contrast to [private inheritance](https://www.bogotobogo.com/cplusplus/private_inheritance.php)). We are providing ``MainWindow`` to the _Gtk_ execution context, which is expecting all functionalities of a ``Gtk::Window`` to be available, so we avoid restricting their access.
 
@@ -203,7 +201,7 @@ Whenever an instance is destroyed, the class destructor is called to perform all
 
 The memory model of _C++_ has no [garbage collector](https://en.wikipedia.org/wiki/Garbage_collection_(computer_science)). Reserving and freeing memory is relies on the presence of class constructors and destructors and on a strategy called [Resource Acquisition Is Initialisation, or RAII](https://www.tomdalling.com/blog/software-design/resource-acquisition-is-initialisation-raii-explained/).
 
-<h3>``MainWindow`` class definition - the source</h3>
+### ``MainWindow`` class definition - the source
 
 Declaration of ``MainWindow`` requires two further definitions - the class constructor and the ``buttonClick`` method. Here is the code:
 
@@ -267,7 +265,7 @@ The address of the function could be as simple as placing the function's name (s
 ```cpp
 sigc::mem_fun(                    // Convert member function to function pointer.
    *this,                         // The address of the instance.
-   &amp;MainWindow::buttonClick   // The address of the method.
+   &MainWindow::buttonClick   // The address of the method.
 );
 ```
 
@@ -438,44 +436,44 @@ For security reasons, _Mac OS X_ forces applications to request user's permissio
 The procedure is to include a ``MacOSXBundleInfo.plist.in`` file, which is a template; some of the entries can be governed by properties in the ``CMakeLists.txt`` file, and others you can put yourself. The file is placed in ``src/res`` folder and has the following content:
 
 <pre>
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;!DOCTYPE plist PUBLIC 
+<?xml version="1.0" encoding="UTF-8"?&gt;
+<!DOCTYPE plist PUBLIC 
     "-//Apple Computer//DTD PLIST 1.0//EN" 
     "http://www.apple.com/DTDs/PropertyList-1.0.dtd"&gt;
-&lt;plist version="1.0"&gt;
-&lt;dict&gt;
-    &lt;key&gt;CFBundleDevelopmentRegion&lt;/key&gt;
-    &lt;string&gt;English&lt;/string&gt;
-    &lt;key&gt;CFBundleExecutable&lt;/key&gt;
-    &lt;string&gt;${MACOSX_BUNDLE_EXECUTABLE_NAME}&lt;/string&gt;
-    &lt;key&gt;CFBundleGetInfoString&lt;/key&gt;
-    &lt;string&gt;${MACOSX_BUNDLE_INFO_STRING}&lt;/string&gt;
-    &lt;key&gt;CFBundleIconFile&lt;/key&gt;
-    &lt;string&gt;${MACOSX_BUNDLE_ICON_FILE}&lt;/string&gt;
-    &lt;key&gt;CFBundleIdentifier&lt;/key&gt;
-    &lt;string&gt;${MACOSX_BUNDLE_GUI_IDENTIFIER}&lt;/string&gt;
-    &lt;key&gt;CFBundleInfoDictionaryVersion&lt;/key&gt;
-    &lt;string&gt;6.0&lt;/string&gt;
-    &lt;key&gt;CFBundleLongVersionString&lt;/key&gt;
-    &lt;string&gt;${MACOSX_BUNDLE_LONG_VERSION_STRING}&lt;/string&gt;
-    &lt;key&gt;CFBundleName&lt;/key&gt;
-    &lt;string&gt;${MACOSX_BUNDLE_BUNDLE_NAME}&lt;/string&gt;
-    &lt;key&gt;CFBundlePackageType&lt;/key&gt;
-    &lt;string&gt;APPL&lt;/string&gt;
-    &lt;key&gt;CFBundleShortVersionString&lt;/key&gt;
-    &lt;string&gt;${MACOSX_BUNDLE_SHORT_VERSION_STRING}&lt;/string&gt;
-    &lt;key&gt;CFBundleSignature&lt;/key&gt;
-    &lt;string&gt;????&lt;/string&gt;
-    &lt;key&gt;CFBundleVersion&lt;/key&gt;
-    &lt;string&gt;${MACOSX_BUNDLE_BUNDLE_VERSION}&lt;/string&gt;
-    &lt;key&gt;CSResourcesFileMapped&lt;/key&gt;
-    &lt;true/&gt;
-    &lt;key&gt;NSHumanReadableCopyright&lt;/key&gt;
-    &lt;string&gt;${MACOSX_BUNDLE_COPYRIGHT}&lt;/string&gt;
-    &lt;key&gt;NSCameraUsageDescription&lt;/key&gt;
-    &lt;string&gt;This app requires to access your camera to retrieve images and perform the demo&lt;/string&gt;
-&lt;/dict&gt;
-&lt;/plist&gt;
+<plist version="1.0"&gt;
+<dict&gt;
+    <key&gt;CFBundleDevelopmentRegion</key&gt;
+    <string&gt;English</string&gt;
+    <key&gt;CFBundleExecutable</key&gt;
+    <string&gt;${MACOSX_BUNDLE_EXECUTABLE_NAME}</string&gt;
+    <key&gt;CFBundleGetInfoString</key&gt;
+    <string&gt;${MACOSX_BUNDLE_INFO_STRING}</string&gt;
+    <key&gt;CFBundleIconFile</key&gt;
+    <string&gt;${MACOSX_BUNDLE_ICON_FILE}</string&gt;
+    <key&gt;CFBundleIdentifier</key&gt;
+    <string&gt;${MACOSX_BUNDLE_GUI_IDENTIFIER}</string&gt;
+    <key&gt;CFBundleInfoDictionaryVersion</key&gt;
+    <string&gt;6.0</string&gt;
+    <key&gt;CFBundleLongVersionString</key&gt;
+    <string&gt;${MACOSX_BUNDLE_LONG_VERSION_STRING}</string&gt;
+    <key&gt;CFBundleName</key&gt;
+    <string&gt;${MACOSX_BUNDLE_BUNDLE_NAME}</string&gt;
+    <key&gt;CFBundlePackageType</key&gt;
+    <string&gt;APPL</string&gt;
+    <key&gt;CFBundleShortVersionString</key&gt;
+    <string&gt;${MACOSX_BUNDLE_SHORT_VERSION_STRING}</string&gt;
+    <key&gt;CFBundleSignature</key&gt;
+    <string&gt;????</string&gt;
+    <key&gt;CFBundleVersion</key&gt;
+    <string&gt;${MACOSX_BUNDLE_BUNDLE_VERSION}</string&gt;
+    <key&gt;CSResourcesFileMapped</key&gt;
+    <true/&gt;
+    <key&gt;NSHumanReadableCopyright</key&gt;
+    <string&gt;${MACOSX_BUNDLE_COPYRIGHT}</string&gt;
+    <key&gt;NSCameraUsageDescription</key&gt;
+    <string&gt;This app requires to access your camera to retrieve images and perform the demo</string&gt;
+</dict&gt;
+</plist&gt;
 </pre>
 
 These are some of the resources I used to found out how to do bundles in _Mac OS X_:
@@ -590,8 +588,8 @@ private:
 We're going to extend this class and override two of its methods:
 
 
- * ``void on_size_allocate(Gtk::Allocation&amp; allocation)`` - This method is called every time the size of the widget changes. This happens the very first time it is displayed, and every time some action of the user or the system makes the size change.
- * ``bool on_draw(const Cairo::RefPtr&amp; cr)`` - This method is called every time the area, or part of the area, contained in the widget has to be redrawn. It receives a reference to a [_Cairo_ context](https://developer.gnome.org/gtkmm-tutorial/stable/sec-cairo-drawing-model.html). The method can use it to render any drawing or graphic. In our case we're going to use it to copy the image captured from the camera.
+ * ``void on_size_allocate(Gtk::Allocation& allocation)`` - This method is called every time the size of the widget changes. This happens the very first time it is displayed, and every time some action of the user or the system makes the size change.
+ * ``bool on_draw(const Cairo::RefPtr& cr)`` - This method is called every time the area, or part of the area, contained in the widget has to be redrawn. It receives a reference to a [_Cairo_ context](https://developer.gnome.org/gtkmm-tutorial/stable/sec-cairo-drawing-model.html). The method can use it to render any drawing or graphic. In our case we're going to use it to copy the image captured from the camera.
 
 
 The ``cv::Mat`` is a class that contains a _OpenCV_ image. We're using two of those: one contains the image captured from the camera, and the other contains the image resized to the Widget current size.
