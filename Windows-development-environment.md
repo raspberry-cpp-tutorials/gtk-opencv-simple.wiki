@@ -16,9 +16,7 @@ After installation you'll have:
  * The _MSYS2 MinGW 64-bit_ environment, which stands for _Minimal GNU for Windows_, and where you can use all tools and libraries installed via _pacman_.</li>
  * You also get the _MSYS2 MinGW32_, to access 32 bit tools; you shouldn't install any of those if your system is 64 bits.</li>
 
-
-
-<a href="https://cdncontribute.geeksforgeeks.org/wp-content/uploads/install-windows-10-msys2-mingw64-1.png" rel="nofollow"><img src="https://cdncontribute.geeksforgeeks.org/wp-content/uploads/install-windows-10-msys2-mingw64-1.png" alt="" width="1800" height="1222" class="aligncenter size-full wp-image-730553" /></a>
+![Install MSYS2 and MinGW-64 in Windows 10](https://raw.githubusercontent.com/raspberry-cpp-tutorials/images/master/install-windows-10-msys2-mingw64.png)
 
 As explained in the download instructions, the first thing to do is to upgrade the package database. Open the _MSYS2 MSYS_ and type the following command:
 
