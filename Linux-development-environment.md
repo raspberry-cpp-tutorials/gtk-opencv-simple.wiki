@@ -28,24 +28,24 @@ This is the official package manager of most _Linux_ distribution. Most popular 
 
 In a linux distribution, there is the highest chance that _pkg-config_ is already installed. Anyway, you can give it a try; should it be already installed it will just tell you:
 
-<pre>
+```Bash
 sudo apt-get update
 sudo apt-get install pkg-config
-</pre>
+```
 
 ### CMake
 
 You will need it to compile _OpenCV_, so you better install it now:
 
-<pre>
-$ sudo apt-get install cmake
-</pre>
+```Bash
+sudo apt-get install cmake
+```
 
 ### OpenCV
 
 As a prerequisite, you need to have the following libraries from _apt-get_:
 
-<pre>
+```Bash
 # required:
 sudo apt-get install \
    libgtk-3-dev \
@@ -62,80 +62,110 @@ sudo apt-get install \
    libtiff-dev \
    libjasper-dev \
    libdc1394-22-dev
-</pre>
+```
 
 Once you've installed all prerequisites, fetch the latest version of _OpenCV_ sources, and unzip it:
 
-<pre>
-$ wget https://github.com/opencv/opencv/archive/3.4.1.zip
-$ unzip 3.4.1.zip
-</pre>
+```Bash
+wget https://github.com/opencv/opencv/archive/3.4.1.zip
+unzip 3.4.1.zip
+```
 
 Prepare and compile:
 
-<pre>
-$ cd opencv-3.4.1
-$ mkdir build
-$ cd build
-$ cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local ..
-$ make -j4  # Number of processors. Don't use more that you computer has.
-</pre>
+```Bash
+cd opencv-3.4.1
+mkdir build
+cd build
+cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local ..
+make -j4  # Number of processors. Don't use more that you computer has.
+```
 
 Go for a walk; this takes ages. If process breaks, you can launch again by just retyping:
 
-<pre>
-$ make -j4
-</pre>
+```Bash
+make -j4
+```
 
 When compilation is done, complete the installation:
 
-<pre>
-$ sudo make install
-$ sudo ldconfig
-</pre>
+```Bash
+sudo make install
+sudo ldconfig
+```
 
 To check if the library is available as a dependency:
 
-<pre>
-$ pkg-config --list-all | grep opencv
+```Bash
+pkg-config --list-all | grep opencv
 &gt; opencv                         OpenCV - Open Source Computer Vision Library
-</pre>
+```
 
 You can now delete the sources folder; you don't need it any more:
 
-<pre>
-$ cd ..
-$ cd ..
-$ rm -rf opencv-3.4.1
-$ rm 3.4.1.zip
-</pre>
+```Bash
+cd ..
+cd ..
+rm -rf opencv-3.4.1
+rm 3.4.1.zip
+```
 
 ### Gtkmm
 
 _Gtkmm_ is the _Gtk_ for _C++_:
 
-<pre>
-$ sudo apt-get install libgtkmm-3.0-dev
-</pre>
+```Bash
+sudo apt-get install libgtkmm-3.0-dev
+```
 
 To check if the library is available as a dependency:
 
-<pre>
-$ pkg-config --list-all | grep gtkmm
+```Bash
+pkg-config --list-all | grep gtkmm
 gtkmm-3.0                      gtkmm - C++ binding for the GTK+ toolkit
-</pre>
+```
 
 ### Git
 
 To install _Git_:
 
-<pre>
-$ sudo apt-get install git
-</pre>
+```Bash
+sudo apt-get install git
+```
 
 And to verify that _Git_ is present:
 
-<pre>
-$ git --version
+```Bash
+git --version
 &gt; git version 2.7.4
-</pre>
+```
+
+## Launching application in Linux
+
+Clone the example project, configure it with [debug symbols](https://bytefreaks.net/programming-2/cc-how-do-you-set-gdb-debug-flag-g-with-cmake), and build it:
+
+```Bash
+cd go-to-your-working-folder
+git clone https://github.com/cpp-tutorial/raspberry-cpp-gtk-opencv.git
+cd raspberry-cpp-gtk-opencv
+mkdir build
+cd build
+cmake -DCMAKE_BUILD_TYPE=Debug ../src
+make
+```
+
+To debug with _gdb_, assuming that you're still in <code>build</code> folder:
+
+```
+gdb ./rascapp
+[Now you're in gdb]
+b main-window.cpp:10  # Place a break-point on line 10 of this file.
+run                   # Run the program. It will stop at the break point.
+where                 # It will show the stack trace
+list                  # It will show some context.
+print width           # Displays the value of this variable
+n                     # Step over
+s                     # Step into
+c                     # To continue the program
+q                     # Quit gdb 
+```
