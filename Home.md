@@ -486,7 +486,7 @@ These are some of the resources I used to found out how to do bundles in _Mac OS
 
 After installing _OpenCV_ following the previous instructions, you can link your application to it in _CMake_.
 
-<pre>
+```cmake
 # src/CMakeLists.txt
 cmake_minimum_required(VERSION 3.3 FATAL_ERROR)
 
@@ -551,7 +551,7 @@ if (APPLE)
         MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION}
     )
 endif()
-</pre>
+```
 
 ## A graphic widget
 
