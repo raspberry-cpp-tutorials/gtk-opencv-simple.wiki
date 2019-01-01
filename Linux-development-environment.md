@@ -1,0 +1,141 @@
+## Development environment for Linux (Debian)
+
+To write this part, my initial intention after installing a fresh _Ubuntu_ distribution was to set up any well known IDE and click around until I could compile, debug and run the project. Boy, was I not naive! Several days later, I have had discarded _Clion_ because it is a paying application, I had unsuccessfully tried _Code::Blocks_, _Eclipse_, and lost my patience before trying _Qt Builder_ -- yet, I have not been able to find an acceptable IDE to just do the basic stuff with reasonable simplicity. And then I found this [Stack Oveflow question «C++ IDE for Linux?»](https://stackoverflow.com/questions/24109/c-ide-for-linux) where accepted and most voted answer states that _«UNIX is an IDE. All of it»_.
+
+### C++ - Linux is an IDE
+
+Let's accept that in Linux we are not going to get a fancy IDE and content ourselves with a text editor. Two popular choices are:
+
+ * [Sublime Text](https://www.sublimetext.com/docs/3/linux_repositories.html)
+ * Real hardcore geeks can [configure Vim to be an IDE](https://coderoncode.com/tools/2017/04/16/vim-the-perfect-ide.html).
+
+
+The tool to debug code is _gdb_. It seems bleak, but you can actually do quite a job with it. Have a look on those videos:
+
+ * [C Programming in Linux Tutorial #056 - GDB debugger (1/2)](https://www.youtube.com/watch?v=rlN3XI8kuhI)
+ * [Quick Intro to gdb](https://www.youtube.com/watch?v=xQ0ONbt-qPs)
+ * [CppCon 2015: Greg Law " Give me 15 minutes &amp; I'll change your view of GDB"](https://www.youtube.com/watch?v=PorfLSr3DDI)
+ * [Hitchhikers guide to the gdb](http://apoorvaj.io/hitchhikers-guide-to-the-gdb.html)
+
+
+In the first step, a little bit below, I will give short specific instructions for compiling with debug symbols, and debug the programs with _gdb_.
+
+### apt-get
+
+This is the official package manager of most _Linux_ distribution. Most popular applications are distributed through it and it is most usually pre-installed.
+
+### pkg-config
+
+In a linux distribution, there is the highest chance that _pkg-config_ is already installed. Anyway, you can give it a try; should it be already installed it will just tell you:
+
+<pre>
+sudo apt-get update
+sudo apt-get install pkg-config
+</pre>
+
+### CMake
+
+You will need it to compile _OpenCV_, so you better install it now:
+
+<pre>
+$ sudo apt-get install cmake
+</pre>
+
+### OpenCV
+
+As a prerequisite, you need to have the following libraries from _apt-get_:
+
+<pre>
+# required:
+sudo apt-get install \
+   libgtk-3-dev \
+   pkg-config \
+   libavcodec-dev \
+   libavformat-dev \
+   libswscale-dev 
+# Optional:
+sudo apt-get install \
+   python-dev \
+   python-numpy \
+   libjpeg-dev \
+   libpng-dev \
+   libtiff-dev \
+   libjasper-dev \
+   libdc1394-22-dev
+</pre>
+
+Once you've installed all prerequisites, fetch the latest version of _OpenCV_ sources, and unzip it:
+
+<pre>
+$ wget https://github.com/opencv/opencv/archive/3.4.1.zip
+$ unzip 3.4.1.zip
+</pre>
+
+Prepare and compile:
+
+<pre>
+$ cd opencv-3.4.1
+$ mkdir build
+$ cd build
+$ cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local ..
+$ make -j4  # Number of processors. Don't use more that you computer has.
+</pre>
+
+Go for a walk; this takes ages. If process breaks, you can launch again by just retyping:
+
+<pre>
+$ make -j4
+</pre>
+
+When compilation is done, complete the installation:
+
+<pre>
+$ sudo make install
+$ sudo ldconfig
+</pre>
+
+To check if the library is available as a dependency:
+
+<pre>
+$ pkg-config --list-all | grep opencv
+&gt; opencv                         OpenCV - Open Source Computer Vision Library
+</pre>
+
+You can now delete the sources folder; you don't need it any more:
+
+<pre>
+$ cd ..
+$ cd ..
+$ rm -rf opencv-3.4.1
+$ rm 3.4.1.zip
+</pre>
+
+### Gtkmm
+
+_Gtkmm_ is the _Gtk_ for _C++_:
+
+<pre>
+$ sudo apt-get install libgtkmm-3.0-dev
+</pre>
+
+To check if the library is available as a dependency:
+
+<pre>
+$ pkg-config --list-all | grep gtkmm
+gtkmm-3.0                      gtkmm - C++ binding for the GTK+ toolkit
+</pre>
+
+### Git
+
+To install _Git_:
+
+<pre>
+$ sudo apt-get install git
+</pre>
+
+And to verify that _Git_ is present:
+
+<pre>
+$ git --version
+&gt; git version 2.7.4
+</pre>
