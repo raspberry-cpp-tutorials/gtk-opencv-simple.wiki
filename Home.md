@@ -20,9 +20,10 @@ I'm using the following technical stack:
 # Installing your Development environment
 
 The first thing you need is a working development environment. I've tried the three majors:
-* [Mac-OS-X-development-environment](Installing Mac OS X development environment)
-* [Windows-development-environment](Installing Windows development environment)
-* [Linux-development-environment](Installing Linux development environment)
+
+* [Installing Mac OS X development environment](Mac-OS-X-development-environment)
+* [Installing Windows development environment](Windows-development-environment)
+* [Installing Linux development environment](Linux-development-environment)
 
 # The project's folder structure
 
