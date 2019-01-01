@@ -162,8 +162,7 @@ Follow the rest of the procedure from _Code::Blocks_:
  * It should launch, and stop at the breakpoint.</li>
  * To see the variables, go to _Debug_ &rarr; _Debugging windows_ &rarr; _Watches_.</li>
 
-
-<a href="https://cdncontribute.geeksforgeeks.org/wp-content/uploads/build-and-debug-cmake-project-in-windows-with-msys2-mingw.png"><img src="https://cdncontribute.geeksforgeeks.org/wp-content/uploads/build-and-debug-cmake-project-in-windows-with-msys2-mingw.png" alt="" width="1754" height="628" class="aligncenter size-full wp-image-735752" /></a>
+![Build and debug a cmake project with code::blocks in windows](https://raw.githubusercontent.com/raspberry-cpp-tutorials/images/master/build-and-debug-cmake-project-in-windows-with-msys2-mingw.png)
 
 # Troubleshooting
 
