@@ -279,56 +279,6 @@ The last step is to make the <code>m_box</code> itself visible.
 
 As for the <code>buttonClick</code> method, we just display a message to the [standard output](https://www.geeksforgeeks.org/basic-input-output-c/).
 
-## Launching application in XCode
-
-Start by checking out the source code in some folder where you want place the project. Enter the checked out folder and create a <code>xcode</code> folder that will contain all working data for _Xcode_. Enter the working folder, create the _Xcode_ project:
-
-<pre>
-$ cd go-to-your-working-folder
-$ git clone https://github.com/cpp-tutorial/raspberry-cpp-gtk-opencv.git
-$ cd raspberry-cpp-gtk-opencv
-$ mkdir xcode
-$ cd xcode
-$ cmake -G Xcode ../src
-$ make
-</pre>
-
-Now open _Xcode_, from the menu, do a _File_ and _Open_ and navigate for the <code>xcode</code> folder, and open one file called <code>rascam.xcodeproj</code> (notice that <code>rascam</code> is the name of the project specified in _Cmake_. The navigator shall open, showing one folder per target. Some of the targets, like <code>ALL_BUILD</code> and <code>ZERO_CHECK</code> are _Xcode_ internals. There should be one target called <code>rascapp</code>, which is the name of the executable target in <code>Cmake</code>. You will find there your sources and headers. Open any one that you fancy, and place a break point. Then select the <code>rascapp</code> target in the non-descript drop list in the tool bar and, finally, play. If all is right, the application should execute. It is possible that the windows is not on top, so you don't see it directly.
-
-<a href="https://cdncontribute.geeksforgeeks.org/wp-content/uploads/mac-os-x-xcode-cpp-debug-cmake-project.jpg"><img src="https://cdncontribute.geeksforgeeks.org/wp-content/uploads/mac-os-x-xcode-cpp-debug-cmake-project.jpg" alt="" width="2162" height="1196" class="aligncenter size-full wp-image-712846" /></a>
-
-## Launching application in VisualStudio
-
-## Launching application in Linux
-
-Clone the example project, configure it with [debug symbols](https://bytefreaks.net/programming-2/cc-how-do-you-set-gdb-debug-flag-g-with-cmake), and build it:
-
-<pre>
-$ cd go-to-your-working-folder
-$ git clone https://github.com/cpp-tutorial/raspberry-cpp-gtk-opencv.git
-$ cd raspberry-cpp-gtk-opencv
-$ mkdir build
-$ cd build
-$ cmake -DCMAKE_BUILD_TYPE=Debug ../src
-$ make
-</pre>
-
-To debug with _gdb_, assuming that you're still in <code>build</code> folder:
-
-<pre>
-$ gdb ./rascapp
-[Now you're in gdb]
-b main-window.cpp:10  # Place a break-point on line 10 of this file.
-run                   # Run the program. It will stop at the break point.
-where                 # It will show the stack trace
-list                  # It will show some context.
-print width           # Displays the value of this variable
-n                     # Step over
-s                     # Step into
-c                     # To continue the program
-q                     # Quit gdb 
-</pre>
-
 # Step 2 - A bit of refinement
 
 This second step adds a couple of small improvements to the application. First one is to react to key events. As the application will be on the _Raspberry Pi_, and not always easily accessible via a mouse, it may be handy to have some keyboard shortcuts, in particular to toggle full size window or close application. The second improvement is to log events in the system log. Applications that run from command line can <code>cout</code> messages that are directly visible. However, if you launch your window application from a user desktop, you will not see the console, nor the result of <code>cout</code>.
