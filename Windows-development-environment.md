@@ -168,6 +168,38 @@ Follow the rest of the procedure from _Code::Blocks_:
 
 # Troubleshooting
 
+## cl is not a full path and was not found in the path
+
+If you execute ``cmake ../src`` in _MinGW-64_ without any additional options, you will encounter the following error message:
+
+```Bash
+cmake ../src/
+-- Building for: NMake Makefiles
+-- The CXX compiler identification is unknown
+CMake Error at CMakeLists.txt:5 (project):
+  The CMAKE_CXX_COMPILER:
+
+    cl
+
+  is not a full path and was not found in the PATH.
+  
+  To use the NMake generator with Visual C++, cmake must be run from a shell
+  etc...
+  etc...
+```
+
+The same message will show even if you remember to add the correct options to the ``cmake`` command afterwards. To fix it, you need to completely delete the ``build`` folder, and start again:
+
+```Bash
+cd ..
+rm -rf build
+mkdir build
+cd build
+cmake -G"Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug ../src
+```
+
+The ``CMAKE_BUILD_TYPE``option is to enable debug symbols, so you can skip it if you don't intend to debug the application.
+
 ## invalid or corrupted package (PGP signature)
 
 Occasionally you may found the following error message when downloading, updating or upgrading with _pacman_:
