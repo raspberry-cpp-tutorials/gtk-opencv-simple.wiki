@@ -34,7 +34,7 @@ There are several great articles that discuss about the best folder structure fo
  * [https://rix0r.nl/blog/2015/08/13/cmake-guide/](https://rix0r.nl/blog/2015/08/13/cmake-guide/): I like this one because it shows in detail how to configure CMake and why, and also acknowledges the difference between library (which is easily unit tested) and application (which is the user interface, and not very easy to unit test).
 
 
-In this first stage (there is more on the second part of the article), I'm proposing a simplified folder structure. Projects having multiple executables and libraries need one folder per module, and the structure is much more complex. In this case, as there will be one single executable, I'm just having one root folder, called <code>src</code> and, in it, one folder for each type of file - sources, headers and resources.
+In this first stage (there is more on the second part of the article), I'm proposing a simplified folder structure. Projects having multiple executables and libraries need one folder per module, and the structure is much more complex. In this case, as there will be one single executable, I'm just having one root folder, called ``src`` and, in it, one folder for each type of file - sources, headers and resources.
 
 <pre>
 .gitignore  &lt;-- Ignore xcode, codeb, build folders.
@@ -107,14 +107,14 @@ target_link_libraries(rascapp
 Let's review the commands one by one:
 
 
- * <code>cmake_minimum_required</code> requires a minimum version of _CMake_. This allows you do confidently use the features existing in the specified version, or show an explicit error message if installed version is too old. 
- * <code>project</code> declares the name of the global project, <code>rascam</code>, specifies the current version and list the languages that we are using, namely C++. Historically, the extension for _C++_ was <code>*.c++</code>, but in some context there are problems with «+», so they switched to <code>cpp</code> or <code>cxx</code>. In _CMake_, <code>CXX</code> means _C++_.
- * <code>set(CMAKE_CXX...)</code> sets a few flags that are appropriate for modern _C++_. 
- * <code>find_package(PkgConfig)</code> links to the <code>pkg-config</code> command, so we can use it later on.
- * <code>pkg_check_modules(GTKMM gtkmm-3.0)</code> does the same as executing <code>pkg-config gtkmm-3.0</code> in the terminal (try it, if you wish), and then copies each section of the answer into variables prefixed with the specified <code>GTKMM</code>. Therefore, after this command we have three variables named <code>GTKMM_LIBRARY_DIRS</code>, <code>GTKMM_INCLUDE_DIRS</code> and <code>GTKMM_LIBRARIES</code>.
- * Then we declare a target. One project can have multiple targets. In general, targets comprise executables or libraries which are defined by calling <code>add_executable</code> or  <code>add_library</code> and which can have many properties set (see [distinction between a “target” and a “command”](https://stackoverflow.com/questions/11971917/why-does-cmake-make-a-distinction-between-a-target-and-a-command)). As this is a single target project, it is perfectly convenient to define the target directly in the main <code>CMakeLists.txt</code> file. We list the source files to compile to create the target.
- * <code>target_include_directories</code> sets the list of folders where to look for the files referred in sources as <code>include "..."</code>.
- * <code>target_link_libraries</code> sets the list of libraries the linker (see about [what do linkers do](https://stackoverflow.com/questions/3322911/what-do-linkers-do)) has to link to complete the build.
+ * ``cmake_minimum_required`` requires a minimum version of _CMake_. This allows you do confidently use the features existing in the specified version, or show an explicit error message if installed version is too old. 
+ * ``project`` declares the name of the global project, ``rascam``, specifies the current version and list the languages that we are using, namely C++. Historically, the extension for _C++_ was ``*.c++``, but in some context there are problems with «+», so they switched to ``cpp`` or ``cxx``. In _CMake_, ``CXX`` means _C++_.
+ * ``set(CMAKE_CXX...)`` sets a few flags that are appropriate for modern _C++_. 
+ * ``find_package(PkgConfig)`` links to the ``pkg-config`` command, so we can use it later on.
+ * ``pkg_check_modules(GTKMM gtkmm-3.0)`` does the same as executing ``pkg-config gtkmm-3.0`` in the terminal (try it, if you wish), and then copies each section of the answer into variables prefixed with the specified ``GTKMM``. Therefore, after this command we have three variables named ``GTKMM_LIBRARY_DIRS``, ``GTKMM_INCLUDE_DIRS`` and ``GTKMM_LIBRARIES``.
+ * Then we declare a target. One project can have multiple targets. In general, targets comprise executables or libraries which are defined by calling ``add_executable`` or  ``add_library`` and which can have many properties set (see [distinction between a “target” and a “command”](https://stackoverflow.com/questions/11971917/why-does-cmake-make-a-distinction-between-a-target-and-a-command)). As this is a single target project, it is perfectly convenient to define the target directly in the main ``CMakeLists.txt`` file. We list the source files to compile to create the target.
+ * ``target_include_directories`` sets the list of folders where to look for the files referred in sources as ``include "..."``.
+ * ``target_link_libraries`` sets the list of libraries the linker (see about [what do linkers do](https://stackoverflow.com/questions/3322911/what-do-linkers-do)) has to link to complete the build.
 
 
 In case you  want to read more about compilation steps:
@@ -126,9 +126,9 @@ In case you  want to read more about compilation steps:
 
 ## The _Gtk_ startup
 
-All _C++_ executables need a <code>main</code> method as entry point. To launch a _GtK_ application, you need to specify a main window, which will act as a base for all other user interaction, including to open more windows.
+All _C++_ executables need a ``main`` method as entry point. To launch a _GtK_ application, you need to specify a main window, which will act as a base for all other user interaction, including to open more windows.
 
-[sourcecode language="CPP"]
+```cpp
 #include "main-window.hpp"
 
 int main(int argc, char* argv[])
@@ -141,19 +141,19 @@ int main(int argc, char* argv[])
     MainWindow mainWindow(300, 300);
     return app->run(mainWindow);
 }
-[/sourcecode]
+```
 
-Declaring a variable as <code>auto</code> specifies that [the type of the variable that is being declared will be automatically deduced from its initialiser](https://en.cppreference.com/w/cpp/language/auto). This is called [type inference](https://en.wikipedia.org/wiki/Type_inference).
+Declaring a variable as ``auto`` specifies that [the type of the variable that is being declared will be automatically deduced from its initialiser](https://en.cppreference.com/w/cpp/language/auto). This is called [type inference](https://en.wikipedia.org/wiki/Type_inference).
 
-The call to <code>Gtk::Application::create</code> initialises a new _GtK_ execution context, passes the [Program Arguments](https://www.gnu.org/software/libc/manual/html_node/Program-Arguments.html), and sets the [application id](https://developer.gnome.org/ChooseApplicationID/) (that can be anything, but convention says that it should contain your domain name in reverse, followed by its name, like in <code>ch.agl-developpement.cpp-tutorial.raspberry-cpp-gtk-opencv</code>)
+The call to ``Gtk::Application::create`` initialises a new _GtK_ execution context, passes the [Program Arguments](https://www.gnu.org/software/libc/manual/html_node/Program-Arguments.html), and sets the [application id](https://developer.gnome.org/ChooseApplicationID/) (that can be anything, but convention says that it should contain your domain name in reverse, followed by its name, like in ``ch.agl-developpement.cpp-tutorial.raspberry-cpp-gtk-opencv``)
 
-Once you have a context ready you can use it to open a window. The window that can be an instance of any class that extends <code>Gtk::Window</code>. In this case our main window is called quite explicitly <code>mainWindow</code> and it is an instance of class <code>MainWindow</code>, that we will define later.
+Once you have a context ready you can use it to open a window. The window that can be an instance of any class that extends ``Gtk::Window``. In this case our main window is called quite explicitly ``mainWindow`` and it is an instance of class ``MainWindow``, that we will define later.
 
-The way we define (see the difference between [define and declare](https://msdn.microsoft.com/en-us/library/0e5kx78b.aspx)) the <code>mainWindow</code> variable makes it an _automatic_ variable (not same as <code>auto</code> type inference modifier seen before). Automatic variables are initialised and allocated in memory at the point of definition, and uninitialised and deallocated automatically when their scope is ended (read more about [scope](https://en.wikipedia.org/wiki/Scope_(computer_science))). On a local variable, this happens at the closing '}' of their code block. We don't need to care about deleting automatic variables (see, in contrast, [Dynamic memory allocation with new and delete](https://www.learncpp.com/cpp-tutorial/69-dynamic-memory-allocation-with-new-and-delete/), or also [dynamic memory allocation here at geeks for geeks](https://www.geeksforgeeks.org/c-plus-plus/#Dynamic%20memory%20allocation)).
+The way we define (see the difference between [define and declare](https://msdn.microsoft.com/en-us/library/0e5kx78b.aspx)) the ``mainWindow`` variable makes it an _automatic_ variable (not same as ``auto`` type inference modifier seen before). Automatic variables are initialised and allocated in memory at the point of definition, and uninitialised and deallocated automatically when their scope is ended (read more about [scope](https://en.wikipedia.org/wiki/Scope_(computer_science))). On a local variable, this happens at the closing '}' of their code block. We don't need to care about deleting automatic variables (see, in contrast, [Dynamic memory allocation with new and delete](https://www.learncpp.com/cpp-tutorial/69-dynamic-memory-allocation-with-new-and-delete/), or also [dynamic memory allocation here at geeks for geeks](https://www.geeksforgeeks.org/c-plus-plus/#Dynamic%20memory%20allocation)).
 
-Whenever the type of variable is a class (as opposed to a basic type like <code>int</code>), the class constructor is called with the construction arguments and returns the initialised instance. In this case, construction arguments are the initial size of the window.
+Whenever the type of variable is a class (as opposed to a basic type like ``int``), the class constructor is called with the construction arguments and returns the initialised instance. In this case, construction arguments are the initial size of the window.
 
-The call to <code>run</code> will return when the user closes the window. This gives to _Gtk_ execution context the opportunity to control the [exit status](https://en.wikipedia.org/wiki/Exit_status).
+The call to ``run`` will return when the user closes the window. This gives to _Gtk_ execution context the opportunity to control the [exit status](https://en.wikipedia.org/wiki/Exit_status).
 
 ## The basic _GtK_ Window
 In _Gtk_, all buttons, labels, checkboxes and elements that displays or interacts with the user are called _Widgets_. Here is a [gallery of _Widgets_](https://developer.gnome.org/gtk3/stable/ch03.html).
@@ -166,13 +166,13 @@ _gtkmm_ arranges widgets hierarchically, using containers. A Container widget co
 See [_Gtkmm_ official documentation](https://developer.gnome.org/gtkmm-tutorial/stable/sec-multi-item-containers.html.en).
 </blockquote>
 
-<h3><code>MainWindow</code> class declaration - the header</h3>
+<h3>``MainWindow`` class declaration - the header</h3>
 
-<code>class MainWindow : public Gtk::Window</code> declares <code>MainWindow</code> as [a class](https://www.geeksforgeeks.org/c-classes-and-objects/), and as descendant of, or inheriting from, <code>Gtk::Window</code>. The <code>public</code> modifier makes all public members of the ancestor to be also public members of the descendant. Public inheritance is the most usual way of extending a class (in contrast to [private inheritance](https://www.bogotobogo.com/cplusplus/private_inheritance.php)). We are providing <code>MainWindow</code> to the _Gtk_ execution context, which is expecting all functionalities of a <code>Gtk::Window</code> to be available, so we avoid restricting their access.
+``class MainWindow : public Gtk::Window`` declares ``MainWindow`` as [a class](https://www.geeksforgeeks.org/c-classes-and-objects/), and as descendant of, or inheriting from, ``Gtk::Window``. The ``public`` modifier makes all public members of the ancestor to be also public members of the descendant. Public inheritance is the most usual way of extending a class (in contrast to [private inheritance](https://www.bogotobogo.com/cplusplus/private_inheritance.php)). We are providing ``MainWindow`` to the _Gtk_ execution context, which is expecting all functionalities of a ``Gtk::Window`` to be available, so we avoid restricting their access.
 
-As a descendant of <code>Gtk::Window</code>, <code>MainWindow</code> is a single-child container that can only contain one <code>Gtk::Widget</code>. I choose it to be a <code>Gtk::Box</code>, which is a <code>Gtk::Container</code> so, in turn, it is able to contain several _widgets_. In this occasion I want them to be one <code>Gtk::Button</code> and two <code>Gtk::Label</code>, to illustrate the _Packing_ mechanism that _GtK_ uses to stack together a bunch of controls. For <code>MainWindow</code> to respond to clicks on the button, we declare a <code>buttonClick</code> method (could be any other name, but keep them meaningful) -- I'm explaining later how to connect the 'click' signal to it.
+As a descendant of ``Gtk::Window``, ``MainWindow`` is a single-child container that can only contain one ``Gtk::Widget``. I choose it to be a ``Gtk::Box``, which is a ``Gtk::Container`` so, in turn, it is able to contain several _widgets_. In this occasion I want them to be one ``Gtk::Button`` and two ``Gtk::Label``, to illustrate the _Packing_ mechanism that _GtK_ uses to stack together a bunch of controls. For ``MainWindow`` to respond to clicks on the button, we declare a ``buttonClick`` method (could be any other name, but keep them meaningful) -- I'm explaining later how to connect the 'click' signal to it.
 
-[sourcecode language="CPP"]
+```cpp
 #ifndef MAIN_WINDOW_H
 #define MAIN_WINDOW_H
 
@@ -191,29 +191,31 @@ private:
 };
 
 #endif
-[/sourcecode]
+```
 
 The two first methods are the constructor and the destructor. As said before, constructor is called every time we declare a new instance of this class. This constructor accepts initial width and height of the window as parameters.
 
 Whenever an instance is destroyed, the class destructor is called to perform all needed clean up tasks. This destructor has two important modifiers:
 
- * <code>virtual</code> means that, in case of inheritance, the method called will be that of the dynamic type. Read more about [what is dynamic type of object](https://stackoverflow.com/questions/7649649/what-is-dynamic-type-of-object), [virtual functions](https://www.ibm.com/support/knowledgecenter/en/ssw_ibm_i_72/rzarg/cplr139.htm), and why most of the time it is a good idea to have [virtual destructors](https://www.geeksforgeeks.org/virtual-destructor/).
- * <code>default</code> means that we define this destructor to have a default implementation. The default implementation of a destructor is able to deallocate all defined members of the class, which are <code>m_box</code>, <code>m_button</code>, <code>m_label1</code> and <code>m_label2</code> (code&gt;buttonClick</code> is a method therefore it does not need allocation or deallocation). By specifying the default implementation, we spare ourselves the need to define the destructor.
+ * ``virtual`` means that, in case of inheritance, the method called will be that of the dynamic type. Read more about [what is dynamic type of object](https://stackoverflow.com/questions/7649649/what-is-dynamic-type-of-object), [virtual functions](https://www.ibm.com/support/knowledgecenter/en/ssw_ibm_i_72/rzarg/cplr139.htm), and why most of the time it is a good idea to have [virtual destructors](https://www.geeksforgeeks.org/virtual-destructor/).
+ * ``default`` means that we define this destructor to have a default implementation. The default implementation of a destructor is able to deallocate all defined members of the class, which are ``m_box``, ``m_button``, ``m_label1`` and ``m_label2`` (code&gt;buttonClick</code> is a method therefore it does not need allocation or deallocation). By specifying the default implementation, we spare ourselves the need to define the destructor.
 
 
 The memory model of _C++_ has no [garbage collector](https://en.wikipedia.org/wiki/Garbage_collection_(computer_science)). Reserving and freeing memory is relies on the presence of class constructors and destructors and on a strategy called [Resource Acquisition Is Initialisation, or RAII](https://www.tomdalling.com/blog/software-design/resource-acquisition-is-initialisation-raii-explained/).
 
-<h3><code>MainWindow</code> class definition - the source</h3>
+<h3>``MainWindow`` class definition - the source</h3>
 
-Declaration of <code>MainWindow</code> requires two further definitions - the class constructor and the <code>buttonClick</code> method. Here is the code:
+Declaration of ``MainWindow`` requires two further definitions - the class constructor and the ``buttonClick`` method. Here is the code:
 
-[sourcecode language="CPP"]
+```cpp
 #include "main-window.hpp"
 #include <iostream>
 
-MainWindow::MainWindow(int witdh, int height)
-    : m_button("Hello World"), m_box(Gtk::ORIENTATION_VERTICAL), m_label1("First Label"), m_label2("Second Label")
-{
+MainWindow::MainWindow(int witdh, int height): 
+m_button("Hello World"), 
+m_box(Gtk::ORIENTATION_VERTICAL), 
+m_label1("First Label"), 
+m_label2("Second Label") {
     // Configure this window:
     this->set_default_size(witdh, height);
 
@@ -240,66 +242,66 @@ MainWindow::MainWindow(int witdh, int height)
     m_box.show();
 }
 
-void MainWindow::buttonClick()
-{
+void MainWindow::buttonClick() {
     std::cout << "Hello World" << std::endl;
 }
-[/sourcecode]
+```
 
-The full name of the constructor is <code>MainWindow::MainWindow</code>, meaning it is the function called <code>MainWindow</code> (the name of the constructor is the same as the class) that belongs to the class <code>MainWindow</code>. It takes <code>width</code> and <code>height</code> as parameters, and starts by calling the constructors of all declared members (read more about [constructor member initialiser lists](https://www.learncpp.com/cpp-tutorial/8-5a-constructor-member-initializer-lists/)).
+The full name of the constructor is ``MainWindow::MainWindow``, meaning it is the function called ``MainWindow`` (the name of the constructor is the same as the class) that belongs to the class ``MainWindow``. It takes ``width`` and ``height`` as parameters, and starts by calling the constructors of all declared members (read more about [constructor member initialiser lists](https://www.learncpp.com/cpp-tutorial/8-5a-constructor-member-initializer-lists/)).
 
-Then we set the window's default size by calling <code>[this-&gt;set_default_size](https://developer.gnome.org/gtk3/stable/GtkWindow.html#gtk-window-set-default-size)</code>. The <a href="https://www.geeksforgeeks.org/this-pointer-in-c/"><code>this</code> is a pointer to the current class instance</a>. As it is a pointer, we use <code>-&gt;</code> to access its members. As class <code>MainWindow</code> extends <code>Gtk::Window</code>, this instance contain all public or protected members of this class and those of the the parent class. This is called <a href="https://www.geeksforgeeks.org/inheritance-in-c/" rel="noopener" target="_blank">inheritance</a>. The use of <code>this</code> pointer is actually optional, and the following snippet would also be valid:.
+Then we set the window's default size by calling ``[this-&gt;set_default_size](https://developer.gnome.org/gtk3/stable/GtkWindow.html#gtk-window-set-default-size)``. The <a href="https://www.geeksforgeeks.org/this-pointer-in-c/">``this`` is a pointer to the current class instance</a>. As it is a pointer, we use ``-&gt;`` to access its members. As class ``MainWindow`` extends ``Gtk::Window``, this instance contain all public or protected members of this class and those of the the parent class. This is called <a href="https://www.geeksforgeeks.org/inheritance-in-c/" rel="noopener" target="_blank">inheritance</a>. The use of ``this`` pointer is actually optional, and the following snippet would also be valid:.
 
-<pre>
+```cpp
 // Configure this window (now, without the 'this'):
 set_default_size(witdh, height);
-</pre>
+```
 
-Next we want to react to the <code>m_button</code> being clicked. One way to achieve this is to connect a function to the click signal of the <code>m_button</code> instance (to see all available signals of a widget, you can check the official documentation, for example, the <a href="https://developer.gnome.org/gtkmm-tutorial/stable/sec-pushbuttons.html" rel="nofollow"><code>Gtk::Button</code> has only the _clicked_ signal</a>). Connecting functions to widget's signals allows to process the event from anywhere in the code, as long as you have access to the widget and you can provide the address of the function.
+Next we want to react to the ``m_button`` being clicked. One way to achieve this is to connect a function to the click signal of the ``m_button`` instance (to see all available signals of a widget, you can check the official documentation, for example, the <a href="https://developer.gnome.org/gtkmm-tutorial/stable/sec-pushbuttons.html" rel="nofollow">``Gtk::Button`` has only the _clicked_ signal</a>). Connecting functions to widget's signals allows to process the event from anywhere in the code, as long as you have access to the widget and you can provide the address of the function.
 
-<pre>
+```cpp
 m_button.signal_clicked().connect([address of the method to call]);
-</pre>
+```
 
-The address of the function could be as simple as placing the function's name (see about the <a href="https://www.geeksforgeeks.org/address-function-c-cpp/" rel="noopener" target="_blank">address of a function</a>). Our case is more complex because the function we want to specify is a member of a class. Member functions need to be provided with the <code>this</code> pointer, so it can access other members of the same instance. To build the pointer to a method of a specific instance, we use <a href="http://www.cplusplus.com/reference/functional/mem_fun/" rel="nofollow" target="_blank"><code>sigc::mem_fun</code></a>:
-<pre>
+The address of the function could be as simple as placing the function's name (see about the <a href="https://www.geeksforgeeks.org/address-function-c-cpp/" rel="noopener" target="_blank">address of a function</a>). Our case is more complex because the function we want to specify is a member of a class. Member functions need to be provided with the ``this`` pointer, so it can access other members of the same instance. To build the pointer to a method of a specific instance, we use <a href="http://www.cplusplus.com/reference/functional/mem_fun/" rel="nofollow" target="_blank">``sigc::mem_fun``</a>:
+
+```cpp
 sigc::mem_fun(                    // Convert member function to function pointer.
    *this,                         // The address of the instance.
    &amp;MainWindow::buttonClick   // The address of the method.
 );
-</pre>
+```
 
-By default, widgets are not visible. We need to set their visibility explicitly by calling <code>show()</code>. We do this for all widgets, including the <code>m_box</code>.
+By default, widgets are not visible. We need to set their visibility explicitly by calling ``show()``. We do this for all widgets, including the ``m_box``.
 
-Next, we pack all elements in the box. During initialisation we already set the box to <a href="https://developer.gnome.org/gtk3/stable/gtk3-Standard-Enumerations.html#GtkOrientation" rel="nofollow"><code>Gtk::ORIENTATION_VERTICAL</code></a>, which means that widgets will be positioned one below the other, using all available horizontal space. <code>pack_start</code> adds a new widget to the box, <code>Gtk::PACK_SHRINK</code> specifies that the widget's vertical size should be as small as possible (<code>Gtk::ORIENTATION_VERTICAL</code> already specifies that all widgets in the box should have a width as big as possible, so the result will be widgets very wide and very flat.)
+Next, we pack all elements in the box. During initialisation we already set the box to <a href="https://developer.gnome.org/gtk3/stable/gtk3-Standard-Enumerations.html#GtkOrientation" rel="nofollow">``Gtk::ORIENTATION_VERTICAL``</a>, which means that widgets will be positioned one below the other, using all available horizontal space. ``pack_start`` adds a new widget to the box, ``Gtk::PACK_SHRINK`` specifies that the widget's vertical size should be as small as possible (``Gtk::ORIENTATION_VERTICAL`` already specifies that all widgets in the box should have a width as big as possible, so the result will be widgets very wide and very flat.)
 
-In contrast, <a href="https://developer.gnome.org/gtkmm-tutorial/stable/sec-multi-item-containers.html" rel="nofollow"><code>Gtk::PACK_EXPAND_WIDGET</code></a> specifies that the widget should take all available space. This makes the <code>m_label2</code> to expand when the user expands the window (you can test this shortly).
+In contrast, <a href="https://developer.gnome.org/gtkmm-tutorial/stable/sec-multi-item-containers.html" rel="nofollow">``Gtk::PACK_EXPAND_WIDGET``</a> specifies that the widget should take all available space. This makes the ``m_label2`` to expand when the user expands the window (you can test this shortly).
 
-The last step is to make the <code>m_box</code> itself visible.
+The last step is to make the ``m_box`` itself visible.
 
-As for the <code>buttonClick</code> method, we just display a message to the [standard output](https://www.geeksforgeeks.org/basic-input-output-c/).
+As for the ``buttonClick`` method, we just display a message to the [standard output](https://www.geeksforgeeks.org/basic-input-output-c/).
 
 # Step 2 - A bit of refinement
 
-This second step adds a couple of small improvements to the application. First one is to react to key events. As the application will be on the _Raspberry Pi_, and not always easily accessible via a mouse, it may be handy to have some keyboard shortcuts, in particular to toggle full size window or close application. The second improvement is to log events in the system log. Applications that run from command line can <code>cout</code> messages that are directly visible. However, if you launch your window application from a user desktop, you will not see the console, nor the result of <code>cout</code>.
+This second step adds a couple of small improvements to the application. First one is to react to key events. As the application will be on the _Raspberry Pi_, and not always easily accessible via a mouse, it may be handy to have some keyboard shortcuts, in particular to toggle full size window or close application. The second improvement is to log events in the system log. Applications that run from command line can ``cout`` messages that are directly visible. However, if you launch your window application from a user desktop, you will not see the console, nor the result of ``cout``.
 
 ## Logging to syslog
 
-As window application are usually launched from the desktop, the content produced via <code>cout</code> is not easily visible. Instead, you can [submit syslog messages](https://www.gnu.org/software/libc/manual/html_node/Submitting-Syslog-Messages.html) (see also a [syslog example](https://www.gnu.org/software/libc/manual/html_node/Syslog-Example.html)). It is quite easy to do, and works across all platforms.
+As window application are usually launched from the desktop, the content produced via ``cout`` is not easily visible. Instead, you can [submit syslog messages](https://www.gnu.org/software/libc/manual/html_node/Submitting-Syslog-Messages.html) (see also a [syslog example](https://www.gnu.org/software/libc/manual/html_node/Syslog-Example.html)). It is quite easy to do, and works across all platforms.
 
 In _Linux_ (_Ubuntu_), you can see the system logs via the [System Log](https://www.howtogeek.com/117878/how-to-view-write-to-system-log-files-on-ubuntu/) application. In _Mac OS X_ it is the [Console](https://support.apple.com/en-en/guide/console/welcome/mac) application. In _Windows_ you can use the [Event viewer](https://www.howtogeek.com/123646/htg-explains-what-the-windows-event-viewer-is-and-how-you-can-use-it/).
 
 ## Reacting to keyboard events
 
-Another way to react to events is to override a specific function in the Widget, that is called whenever that event happens. For example, to react to keyboard events in the <code>MainWindow</code> we have to override the <code>on_key_press_event</code> method. To [override a function in _C++_](https://www.geeksforgeeks.org/function-overloading-vs-function-overriding-in-cpp/):
+Another way to react to events is to override a specific function in the Widget, that is called whenever that event happens. For example, to react to keyboard events in the ``MainWindow`` we have to override the ``on_key_press_event`` method. To [override a function in _C++_](https://www.geeksforgeeks.org/function-overloading-vs-function-overriding-in-cpp/):
 
 
- * The function has to be declared as <code>virtual</code> in one of the ancestors of our class.
+ * The function has to be declared as ``virtual`` in one of the ancestors of our class.
  * We need to declare it again, in our class, with the exact same signature and accessibility.
- * We may add the <code>override</code> keyword on the function declaration, to acknowledge the fact that we're overriding an existing method from a parent class. The compiler shows an error when we use <code>override</code> on a method that doesn't exist or it is not <code>virtual</code>.
+ * We may add the ``override`` keyword on the function declaration, to acknowledge the fact that we're overriding an existing method from a parent class. The compiler shows an error when we use ``override`` on a method that doesn't exist or it is not ``virtual``.
 
 
-<code>on_key_press_event</code> is declared in class <code>Gtk::Widget</code> as follows:
+``on_key_press_event`` is declared in class ``Gtk::Widget`` as follows:
 
 <pre>
 /// This is a default handler for the signal signal_key_press_event().
@@ -308,7 +310,7 @@ virtual bool on_key_press_event(GdkEventKey* key_event);
 
 In consequence, we have to re-declare it our class.
 
-[sourcecode language="CPP"]
+```cpp
 #ifndef MAIN_WINDOW_H
 #define MAIN_WINDOW_H
 
@@ -334,13 +336,13 @@ private:
 };
 
 #endif
-[/sourcecode]
+```
 
-The Widget where the event is originated is the first to receive it on its <code>on_xx_xxx_event()</code> event handler. If it returns <code>true</code>, the event is considered handled and nothing more is done about it. On the contrary, if the handler cannot do anything about the event, it returns <code>false</code> making the event to be offered to the same handler of its parent widget, and parent's parent, and so on (see about [event propagation](https://developer.gnome.org/gtkmm-tutorial/stable/sec-keyboardevents-propagation.html) in the official documentation). The default implementation of handlers like <code>on_key_press_event</code> is to do nothing but returning <code>false</code>, so events are propagated unless otherwise specified.
+The Widget where the event is originated is the first to receive it on its ``on_xx_xxx_event()`` event handler. If it returns ``true``, the event is considered handled and nothing more is done about it. On the contrary, if the handler cannot do anything about the event, it returns ``false`` making the event to be offered to the same handler of its parent widget, and parent's parent, and so on (see about [event propagation](https://developer.gnome.org/gtkmm-tutorial/stable/sec-keyboardevents-propagation.html) in the official documentation). The default implementation of handlers like ``on_key_press_event`` is to do nothing but returning ``false``, so events are propagated unless otherwise specified.
 
 [Ctrl] + [C]</code> exits the application, [F] or [f] toggle the full screen mode, and [esc] turns the full mode off:
 
-[sourcecode language="CPP"]
+```cpp
 #include "main-window.hpp"
 #include <syslog.h>
 
@@ -414,26 +416,26 @@ bool MainWindow::on_key_press_event(GdkEventKey* event)
 
     return false;
 }
-[/sourcecode]
+```
 
-By default, the events are not captured. <code>add_events(Gdk::KEY_PRESS_MASK)</code> activates the capture of keyboard events.
+By default, the events are not captured. ``add_events(Gdk::KEY_PRESS_MASK)`` activates the capture of keyboard events.
 
-The functions to toggle full screen are <code>fullscreen()</code> and <code>unfullscreen()</code>, both belong to the <code>Gtk::Window</code> class (here we're omitting the <code>this</code> pointer). The documentation warns that [you shouldn’t assume the window is definitely full screen afterward, because other entities](https://developer.gnome.org/pygtk/stable/class-gtkwindow.html#method-gtkwindow--fullscreen) (e.g. the user or window manager) could toggle it on or off again, and not all window managers honor those requests. That's why we have added a <code>probablyInFullScreen</code> status, that conveys the possibility that window is not in the expected state.
+The functions to toggle full screen are ``fullscreen()`` and ``unfullscreen()``, both belong to the ``Gtk::Window`` class (here we're omitting the ``this`` pointer). The documentation warns that [you shouldn’t assume the window is definitely full screen afterward, because other entities](https://developer.gnome.org/pygtk/stable/class-gtkwindow.html#method-gtkwindow--fullscreen) (e.g. the user or window manager) could toggle it on or off again, and not all window managers honor those requests. That's why we have added a ``probablyInFullScreen`` status, that conveys the possibility that window is not in the expected state.
 
-To exit the application we are not directly calling <code>exit()</code>, instead we use <code>get_application()-&gt;quit()</code> to tell the _Gtk_ execution context to call <code>exit</code>. It will, eventually, but first it is going to close all windows and open devices for us.
+To exit the application we are not directly calling ``exit()``, instead we use ``get_application()-&gt;quit()`` to tell the _Gtk_ execution context to call ``exit``. It will, eventually, but first it is going to close all windows and open devices for us.
 
 # Step 3 - Display camera capture - Rough way
 To capture images we're using _OpenCV_. If you just want to capture an image from the camera, you could use other libraries, but the final objective is to apply computer vision algorithms to the captured image. Hence, _OpenCV_ is the best alternative.
 
 ## Bundling Mac OS X application
 
-For security reasons, _Mac OS X_ forces applications to request user's permission before using the camera. The procedure for this is to include a <code>Info.plist</code> file with the necessary content:
+For security reasons, _Mac OS X_ forces applications to request user's permission before using the camera. The procedure for this is to include a ``Info.plist`` file with the necessary content:
 
  * Some indications about version number and author.
- * A key <code>NSCameraUsageDescription</code> with the description on why your application needs the camera. The message you write here is displayed to the user, who has to accept it. If he doesn't accept, the system terminates your application.
+ * A key ``NSCameraUsageDescription`` with the description on why your application needs the camera. The message you write here is displayed to the user, who has to accept it. If he doesn't accept, the system terminates your application.
 
 
-The procedure is to include a <code>MacOSXBundleInfo.plist.in</code> file, which is a template; some of the entries can be governed by properties in the <code>CMakeLists.txt</code> file, and others you can put yourself. The file is placed in <code>src/res</code> folder and has the following content:
+The procedure is to include a ``MacOSXBundleInfo.plist.in`` file, which is a template; some of the entries can be governed by properties in the ``CMakeLists.txt`` file, and others you can put yourself. The file is placed in ``src/res`` folder and has the following content:
 
 <pre>
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
@@ -555,9 +557,9 @@ endif()
 
 ## A graphic widget
 
-<a href="https://developer.gnome.org/gtkmm-tutorial/stable/sec-draw-images.html" rel="nofollow"><code>Gtk::DrawingArea</code></a> is a widget that holds a graphic area to display custom drawings or bitmaps. We define a <code>CameraDrawingArea</code> that extends this widget, and copies the image captured from the camera into the graphic area:
+<a href="https://developer.gnome.org/gtkmm-tutorial/stable/sec-draw-images.html" rel="nofollow">``Gtk::DrawingArea``</a> is a widget that holds a graphic area to display custom drawings or bitmaps. We define a ``CameraDrawingArea`` that extends this widget, and copies the image captured from the camera into the graphic area:
 
-[sourcecode language="CPP"]
+```cpp
 #ifndef CAMERA_DRAWING_AREA_H
 #define CAMERA_DRAWING_AREA_H
 
@@ -583,25 +585,25 @@ private:
     int width, height;
 };
 #endif
-[/sourcecode]
+```
 
 We're going to extend this class and override two of its methods:
 
 
- * <code>void on_size_allocate(Gtk::Allocation&amp; allocation)</code> - This method is called every time the size of the widget changes. This happens the very first time it is displayed, and every time some action of the user or the system makes the size change.
- * <code>bool on_draw(const Cairo::RefPtr&amp; cr)</code> - This method is called every time the area, or part of the area, contained in the widget has to be redrawn. It receives a reference to a [_Cairo_ context](https://developer.gnome.org/gtkmm-tutorial/stable/sec-cairo-drawing-model.html). The method can use it to render any drawing or graphic. In our case we're going to use it to copy the image captured from the camera.
+ * ``void on_size_allocate(Gtk::Allocation&amp; allocation)`` - This method is called every time the size of the widget changes. This happens the very first time it is displayed, and every time some action of the user or the system makes the size change.
+ * ``bool on_draw(const Cairo::RefPtr&amp; cr)`` - This method is called every time the area, or part of the area, contained in the widget has to be redrawn. It receives a reference to a [_Cairo_ context](https://developer.gnome.org/gtkmm-tutorial/stable/sec-cairo-drawing-model.html). The method can use it to render any drawing or graphic. In our case we're going to use it to copy the image captured from the camera.
 
 
-The <code>cv::Mat</code> is a class that contains a _OpenCV_ image. We're using two of those: one contains the image captured from the camera, and the other contains the image resized to the Widget current size.
+The ``cv::Mat`` is a class that contains a _OpenCV_ image. We're using two of those: one contains the image captured from the camera, and the other contains the image resized to the Widget current size.
 
-The <code>width</code> and <code>height</code> contain the current Widget size.
+The ``width`` and ``height`` contain the current Widget size.
 
-<code>VideoCapture</code> is a _OpenCV_ access to the video camera.
+``VideoCapture`` is a _OpenCV_ access to the video camera.
 
-<code>everyNowAndThenConnection</code> is a way to call <code>everyNowAndThen()</code> method at regular time intervals, similarly as we set the response to the button click, in previous steps.
+``everyNowAndThenConnection`` is a way to call ``everyNowAndThen()`` method at regular time intervals, similarly as we set the response to the button click, in previous steps.
 
 This is the 
-[sourcecode language="CPP"]
+```cpp
 #include "opencv2/core.hpp"
 #include "opencv2/highgui.hpp"
 #include "opencv2/imgproc.hpp"
@@ -685,28 +687,28 @@ bool CameraDrawingArea::on_draw(const Cairo::RefPtr<Cairo::Context>& cr)
     // Don't stop calling me.
     return true;
 }
-[/sourcecode]
+```
 
-In the constructor we start by initialising <code>videoConstructor</code> to the default device. Then we set up a connection to call the <code>everyNowAndThen</code> method every 100ms (10 x per second). Later we call the connection to disconnect it during the destruction process. 
+In the constructor we start by initialising ``videoConstructor`` to the default device. Then we set up a connection to call the ``everyNowAndThen`` method every 100ms (10 x per second). Later we call the connection to disconnect it during the destruction process. 
 
-The <code>everyNowAndThen()</code> method invalidates the whole area of the widget. This is an indirect way to provoke a call to <code>on_draw</code>. 
+The ``everyNowAndThen()`` method invalidates the whole area of the widget. This is an indirect way to provoke a call to ``on_draw``. 
 
-<code>on_size_allocate</code> keeps track of the current size of the Widget. Just in case the parent class did implement something important in its own implementation, we call the parent method.
+``on_size_allocate`` keeps track of the current size of the Widget. Just in case the parent class did implement something important in its own implementation, we call the parent method.
 
-Everything we put in place before is so <code>on_draw</code> is called regularly, and we can use the reference to <code>Cairo::Context</code> to paste the image captured from the camera:
+Everything we put in place before is so ``on_draw`` is called regularly, and we can use the reference to ``Cairo::Context`` to paste the image captured from the camera:
 
- * First we check that the current <code>width</code> and <code>height</code> are not zero. This may happen during startup phase. Calling <code>resize</code> with a 0 dimension would terminate instantly the application so we better avoid it.
- * <code>videoCapture.read(webcam)</code> copies the captured image into the provided <code>cv::Mat</code>, in this case <code>webcam</code>. If the provided material is not initialised, or it is not of the appropriate size, then the method will perform necessary tasks, and reserve needed memory.
- * <code>resize</code> copies the image from source (<code>webcam</code>) to destination (<code>output</code>), changing its size. If the destination is not initialised or not of the right size it performs necessary tasks and memory reservation. To keep the variable in scope, we also declared it as a class property: first call will initialise the variable, next calls can just reuse it.
- * Both <code>webcam</code> and <code>output</code> are class properties so they keep in scope as long as the class instance does. They will need to be initialised only during the first call to <code>on_draw</code> but will keep their values across the subsequent calls. This helps noticeably the performance.
- * <code>create_from_data</code> creates a new <code>Gdk::Pixbuf</code> object, which contains an image in a format compatible with _Cairo_. The long list of parameters are to be taken as a recipe to convert _OpenCV_'s <code>Material</code> to _Gtk_'s <code>Pixbuf</code>.
- * <code>set_source_pixbuf</code> sets the bitmap source to use for next call to <code>paint</code>
- * Finally, <code>paint</code> does the painting.
+ * First we check that the current ``width`` and ``height`` are not zero. This may happen during startup phase. Calling ``resize`` with a 0 dimension would terminate instantly the application so we better avoid it.
+ * ``videoCapture.read(webcam)`` copies the captured image into the provided ``cv::Mat``, in this case ``webcam``. If the provided material is not initialised, or it is not of the appropriate size, then the method will perform necessary tasks, and reserve needed memory.
+ * ``resize`` copies the image from source (``webcam``) to destination (``output``), changing its size. If the destination is not initialised or not of the right size it performs necessary tasks and memory reservation. To keep the variable in scope, we also declared it as a class property: first call will initialise the variable, next calls can just reuse it.
+ * Both ``webcam`` and ``output`` are class properties so they keep in scope as long as the class instance does. They will need to be initialised only during the first call to ``on_draw`` but will keep their values across the subsequent calls. This helps noticeably the performance.
+ * ``create_from_data`` creates a new ``Gdk::Pixbuf`` object, which contains an image in a format compatible with _Cairo_. The long list of parameters are to be taken as a recipe to convert _OpenCV_'s ``Material`` to _Gtk_'s ``Pixbuf``.
+ * ``set_source_pixbuf`` sets the bitmap source to use for next call to ``paint``
+ * Finally, ``paint`` does the painting.
 
 
 ## Placing the drawing area
-The last step is to place the widget we just created in the main window. We need to declare it in the <code>MainWindow</code> header:
-[sourcecode language="CPP"]
+The last step is to place the widget we just created in the main window. We need to declare it in the ``MainWindow`` header:
+```cpp
 #ifndef MAIN_WINDOW_H
 #define MAIN_WINDOW_H
 
@@ -732,10 +734,10 @@ private:
 };
 
 #endif
-[/sourcecode]
+```
 
 And place it in the box, just the same as a label or a button:
-[sourcecode language="CPP"]
+```cpp
 #include <syslog.h>
 #include <unistd.h>
 
@@ -811,7 +813,7 @@ bool MainWindow::on_key_press_event(GdkEventKey* event)
 
     return false;
 }
-[/sourcecode]
+```
 
 # Conclusion
 This example is a working proof of concept on how write a cross-platform application based on two very popular libraries, _OpenCV_ for processing computer vision and _Gtk_ for user interface. However, there are a list of shortcomings that need to be addressed before you can use it as a base for the more complex application that you may have in mind:
@@ -819,7 +821,7 @@ This example is a working proof of concept on how write a cross-platform applica
 
  * The more visible one is that the image is deformed to match the size of the window. This can be easily solved using a more sophisticated algorithm to calculate a size that would fit in the window but keep the original aspect ratio.
  * A second one, very annoying if you plan a [First Person View](https://en.wikipedia.org/wiki/First-person_view_(radio_control)) application is the perceptible lag between real life and the images stream. Lag seems variable depending on the camera and the light conditions. The reason is cameras having an image buffer; as we are retrieving one image every now and then, we're always consuming the oldest image in the buffer. To solve this we should let the capture process drive the window refresh, instead of using a timer. 
- * Code has a general [lack of decoupling](https://en.wikipedia.org/wiki/Coupling_(computer_programming)) that makes everything very dependent on everything else. This defect isn't very present in such a simple application, but it will show as soon as we try to solve the lag problem. Also, part of the code should be a pure _OpenCV_ process that you could copy/paste from some other blog, without needing to adapt it to the <code>CameraDrawingArea</code> that is dependent on both _OpenCV_ and _Gtk_ libraries.
+ * Code has a general [lack of decoupling](https://en.wikipedia.org/wiki/Coupling_(computer_programming)) that makes everything very dependent on everything else. This defect isn't very present in such a simple application, but it will show as soon as we try to solve the lag problem. Also, part of the code should be a pure _OpenCV_ process that you could copy/paste from some other blog, without needing to adapt it to the ``CameraDrawingArea`` that is dependent on both _OpenCV_ and _Gtk_ libraries.
  * Finally, you should be able to unit test the _OpenCV_ processing to increase the type-compile-debug cycle.
 
 
