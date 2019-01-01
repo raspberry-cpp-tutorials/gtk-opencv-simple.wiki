@@ -1,14 +1,11 @@
-## Development environment for Linux (Debian)
-
 To write this part, my initial intention after installing a fresh _Ubuntu_ distribution was to set up any well known IDE and click around until I could compile, debug and run the project. Boy, was I not naive! Several days later, I have had discarded _Clion_ because it is a paying application, I had unsuccessfully tried _Code::Blocks_, _Eclipse_, and lost my patience before trying _Qt Builder_ -- yet, I have not been able to find an acceptable IDE to just do the basic stuff with reasonable simplicity. And then I found this [Stack Oveflow question «C++ IDE for Linux?»](https://stackoverflow.com/questions/24109/c-ide-for-linux) where accepted and most voted answer states that _«UNIX is an IDE. All of it»_.
 
-### C++ - Linux is an IDE
+# C++ - Linux is an IDE
 
 Let's accept that in Linux we are not going to get a fancy IDE and content ourselves with a text editor. Two popular choices are:
 
  * [Sublime Text](https://www.sublimetext.com/docs/3/linux_repositories.html)
  * Real hardcore geeks can [configure Vim to be an IDE](https://coderoncode.com/tools/2017/04/16/vim-the-perfect-ide.html).
-
 
 The tool to debug code is _gdb_. It seems bleak, but you can actually do quite a job with it. Have a look on those videos:
 
@@ -20,11 +17,11 @@ The tool to debug code is _gdb_. It seems bleak, but you can actually do quite a
 
 In the first step, a little bit below, I will give short specific instructions for compiling with debug symbols, and debug the programs with _gdb_.
 
-### apt-get
+# apt-get
 
 This is the official package manager of most _Linux_ distribution. Most popular applications are distributed through it and it is most usually pre-installed.
 
-### pkg-config
+# pkg-config
 
 In a linux distribution, there is the highest chance that _pkg-config_ is already installed. Anyway, you can give it a try; should it be already installed it will just tell you:
 
@@ -33,7 +30,7 @@ sudo apt-get update
 sudo apt-get install pkg-config
 ```
 
-### CMake
+# CMake
 
 You will need it to compile _OpenCV_, so you better install it now:
 
@@ -41,7 +38,7 @@ You will need it to compile _OpenCV_, so you better install it now:
 sudo apt-get install cmake
 ```
 
-### OpenCV
+# OpenCV
 
 As a prerequisite, you need to have the following libraries from _apt-get_:
 
