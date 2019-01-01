@@ -238,5 +238,6 @@ When closing the application, or when saving all data, _Code::Blocks_ may compla
  * Create the same path, and an empty file with the same name.</li>
  * Make this file writable.</li>
 
+![Code::Blocks cannot save configuration in Windows 10](https://raw.githubusercontent.com/raspberry-cpp-tutorials/images/master/install-windows-10-code-blocks-cannot-save-configuration.png)
 
 Note: I had this problem when I installed _Code::Blocks_ with _mingw-setup_. I guess it expects a standard _MinGW_ installation, and not the _MSYS2_ one.
