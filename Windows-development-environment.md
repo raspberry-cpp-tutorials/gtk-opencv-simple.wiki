@@ -227,8 +227,7 @@ At launching, _Code::Blocks_ may complain that it doesn't find the compiler tool
  * Also ensure that all mentioned program files correspond to existing executables in that folder.</li>
  * Accept everything, and do the same with _Settings_ &rarr; _Debugger..._</li>
 
-
-<a href="https://cdncontribute.geeksforgeeks.org/wp-content/uploads/install-windows-10-code-blocks-toolchain-setup.png"><img src="https://cdncontribute.geeksforgeeks.org/wp-content/uploads/install-windows-10-code-blocks-toolchain-setup.png" alt="" width="2340" height="1500" class="aligncenter size-full wp-image-735708" /></a>
+![Code::Blocks MSYS2 and MinGW toolchain setup in Windows](https://raw.githubusercontent.com/raspberry-cpp-tutorials/images/master/install-windows-10-code-blocks-toolchain-setup.png)
 
 Note: I had this problem when I installed _Code::Blocks_ with _mingw-setup_. I guess it expects a standard _MinGW_ installation, and not the _MSYS2_ one.
 
