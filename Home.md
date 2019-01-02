@@ -1,3 +1,5 @@
+I assume that you know about coding but you are not familiar with _C++_, _Gtk_ or _OpenCV_. It was my case when I started this little project, and I spent a huge amount of time discovering the specifics of this rich language and its dependencies. As this is not a _C++_ tutorial, I will only name the concepts and provide links to the explanations.
+
 # Step 1 - A single-window application
 In this first step we build a very simple single-window application using _CMake_ to configure the project and _Gtk_ to display windows. Source code is available as master branch at: [https://github.com/cpp-tutorial/raspberry-cpp-gtk-opencv](https://github.com/cpp-tutorial/raspberry-cpp-gtk-opencv). To retrieve it:
 
