@@ -58,20 +58,17 @@ Let's review the commands one by one:
 
  * ``cmake_minimum_required`` requires a minimum version of _CMake_. This allows you do confidently use the features existing in the specified version, or show an explicit error message if installed version is too old. 
  * ``project`` declares the name of the global project, ``rascam``, specifies the current version and list the languages that we are using, namely C++. Historically, the extension for _C++_ was ``*.c++``, but in some context there are problems with «+», so they switched to ``cpp`` or ``cxx``. In _CMake_, ``CXX`` means _C++_.
- * ``set(CMAKE_CXX...)`` sets a few flags that are appropriate for modern _C++_. 
+ * ``set(CMAKE_CXX...)`` sets a few flags that are appropriate for modern _C++_. In particular ``CMAKE_CXX_STANDARD`` configures which C++ standard we're going to use in the project. You could argue that 2014 is not that recent, and the latest [C++ standard is from 2017](https://en.wikipedia.org/wiki/C++17). Sadly, the C++ compiler in Mac OS X is provided by _XCode_ tools and of today (January 2019) they don't yet support the 2017 standard. In consequence, to keep the project cross platform compatible we have to keep on the 2014 standard. 
  * ``find_package(PkgConfig)`` links to the ``pkg-config`` command, so we can use it later on.
  * ``pkg_check_modules(GTKMM gtkmm-3.0)`` does the same as executing ``pkg-config gtkmm-3.0`` in the terminal (try it, if you wish), and then copies each section of the answer into variables prefixed with the specified ``GTKMM``. Therefore, after this command we have three variables named ``GTKMM_LIBRARY_DIRS``, ``GTKMM_INCLUDE_DIRS`` and ``GTKMM_LIBRARIES``.
  * Then we declare a target. One project can have multiple targets. In general, targets comprise executables or libraries which are defined by calling ``add_executable`` or  ``add_library`` and which can have many properties set (see [distinction between a “target” and a “command”](https://stackoverflow.com/questions/11971917/why-does-cmake-make-a-distinction-between-a-target-and-a-command)). As this is a single target project, it is perfectly convenient to define the target directly in the main ``CMakeLists.txt`` file. We list the source files to compile to create the target.
  * ``target_include_directories`` sets the list of folders where to look for the files referred in sources as ``include "..."``.
  * ``target_link_libraries`` sets the list of libraries the linker (see about [what do linkers do](https://stackoverflow.com/questions/3322911/what-do-linkers-do)) has to link to complete the build.
 
-
 In case you  want to read more about compilation steps:
-
 
  * [How C++ Works: Understanding Compilation](https://www.toptal.com/c-plus-plus/c-plus-plus-understanding-compilation)
  * [Stack Overflow - How does the compilation/linking process work?](https://stackoverflow.com/questions/6264249/how-does-the-compilation-linking-process-work)
-
 
 ## The _Gtk_ startup
 
