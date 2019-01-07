@@ -61,17 +61,17 @@ sudo apt-get install \
    libdc1394-22-dev
 ```
 
-Once you've installed all prerequisites, fetch the latest version of _OpenCV_ sources, and unzip it:
+Once you've installed all prerequisites, fetch the sources of the latest release of _OpenCV_ from the [official repository at github](https://github.com/opencv/opencv/releases), and unzip it:
 
 ```Bash
-wget https://github.com/opencv/opencv/archive/3.4.1.zip
-unzip 3.4.1.zip
+wget https://github.com/opencv/opencv/archive/4.0.1.zip
+unzip 4.0.1.zip
 ```
 
 Prepare and compile:
 
 ```Bash
-cd opencv-3.4.1
+cd opencv-4.0.1
 mkdir build
 cd build
 cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local ..
