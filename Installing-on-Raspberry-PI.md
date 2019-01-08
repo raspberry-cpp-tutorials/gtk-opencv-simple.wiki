@@ -8,11 +8,13 @@ Assuming that you have a newly installed Raspberry PI, this is what you need to 
 
 # Activate camera
 The easiest way is to do it from the desktop:
-<ol>* _Raspberry_ --&gt; _Preferences_* Open _Interfaces_ tab.* _Enable_ the _Camera_
+- _Raspberry_ --> _Preferences_
+- Open _Interfaces_ tab.
+- _Enable_ the _Camera_.
 
 To check that the camera works, type:
 <pre>
-$ raspistill -f -t 0
+raspistill -f -t 0
 </pre>
 
 You should be able to see images from camera. Exit with _Ctrl+C_.
@@ -21,11 +23,11 @@ You should be able to see images from camera. Exit with _Ctrl+C_.
 In _Raspberry_, the v4L2 driver offers the standard interface to the camera that _OpenCV_ needs to capture images. The driver is installed by default, but not active. To activate it:
 
 <pre>
-$ sudo modprobe bcm2835-v4l2
-$ ls /dev/video0
+sudo modprobe bcm2835-v4l2
+ls /dev/video0
 </pre>
 
-If the device <code>/dev/vide0</code> is present, it means that the driver is active. To activate it by default when the Raspberry starts, edit file <code>/etc/modules</code> and add the following snippet at the bottom:
+If the device ``/dev/vide0`` is present, it means that the driver is active. To activate it by default when the Raspberry starts, edit file ``/etc/modules`` and add the following snippet at the bottom:
 
 <pre>
 bcm2835-v4l2
@@ -35,11 +37,11 @@ bcm2835-v4l2
 To be able to download and build the project, you need the same tooling as in your development platform: _Git_, _Cmake_, _pkg-config_ and the libraries _Gtk_ and _OpenCV_. To install them, follow the procedure for the _Linux_ environment, in this same article.
 
 # Autorun
-You may want _Raspberry Pi_ to launch your application at startup. The easiest way I found to auto-run a GUI application in Raspberry is to create a desktop file in the <code>autostart</code> directory. In a brand new installation, this directory doesn't exist and you need to create it:
+You may want _Raspberry Pi_ to launch your application at startup. The easiest way I found to auto-run a GUI application in Raspberry is to create a desktop file in the ``autostart`` directory. In a brand new installation, this directory doesn't exist and you need to create it:
 
 <pre>
-$ mkdir ~/.config/autostart
-$ vim ~/.config/autostart/rascapp.desktop
+mkdir ~/.config/autostart
+vim ~/.config/autostart/rascapp.desktop
 </pre>
 
 The content of ``rascapp.desktop`` should be similar to:
@@ -54,15 +56,15 @@ Type=application
 
 The <code>Path</code> key is the root folder for the application, when accessing files by a relative path.
 
- * See more about syntax here: <a href="https://specifications.freedesktop.org/desktop-entry-spec/latest/ar01s06.html" rel="nofollow"></a>
- * See original explanation here: <a href="https://www.raspberrypi.org/forums/viewtopic.php?t=18968" rel="nofollow"></a>
+- See more about syntax here: [<a href="https://specifications.freedesktop.org/desktop-entry-spec/latest/ar01s06.html" rel="nofollow"></a>
+- See original explanation here: <a href="https://www.raspberrypi.org/forums/viewtopic.php?t=18968" rel="nofollow"></a>
 
 
 # Avoid console blanking
 Console blanking affects you if you're using ssh to execute commands. If, for some time, you don't type anything
 in the console, it will close. 
 
-To avoid it, edit file <code>/boot/cmdline.txt</code> and append the paramter <code>consoleblank=0</code>
+To avoid it, edit file ``/boot/cmdline.txt`` and append the parameter ``consoleblank=0``
 
 See original explanation here: https://www.raspberrypi.org/documentation/configuration/screensaver.md
 
@@ -70,7 +72,7 @@ See original explanation here: https://www.raspberrypi.org/documentation/configu
 Display-only applications, will typically have no user interaction, so screen may go idle leaving you in the dark. To prevent this, the simplest approach is to install a screen saver and then configure it to NOT run:
 
 <pre>
-$ sudo apt-get install xscreensaver
+sudo apt-get install xscreensaver
 </pre>
 
 After this, screensaver application is in _Preferences_, in desktop menu. Use the appropriate options to prevent screen saver.
