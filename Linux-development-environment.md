@@ -134,7 +134,7 @@ And to verify that _Git_ is present:
 
 ```Bash
 git --version
-&gt; git version 2.7.4
+> git version 2.7.4
 ```
 
 ## Launching application in Linux
