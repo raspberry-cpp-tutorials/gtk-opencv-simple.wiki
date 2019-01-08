@@ -166,3 +166,22 @@ s                     # Step into
 c                     # To continue the program
 q                     # Quit gdb 
 ```
+# troubleshooting
+
+## Segmentation fault while compiling.
+If you get an error like the following:
+
+	[ 95%] Building CXX object modules/stitching/CMakeFiles/opencv_perf_stitching.dir/perf/opencl/perf_stitch.cpp.o
+
+	c++: internal compiler error: Segmentation fault (program cc1plus)
+	Please submit a full bug report,
+	with preprocessed source if appropriate.
+	See <file:///usr/share/doc/gcc-7/README.Bugs> for instructions.
+	modules/stitching/CMakeFiles/opencv_perf_stitching.dir/build.make:62: recipe for target 'modules/stitching/CMakeFiles/opencv_perf_stitching.dir/perf/opencl/perf_stitch.cpp.o' failed
+	make[2]: *** [modules/stitching/CMakeFiles/opencv_perf_stitching.dir/perf/opencl/perf_stitch.cpp.o] Error 4
+	CMakeFiles/Makefile2:4438: recipe for target 'modules/stitching/CMakeFiles/opencv_perf_stitching.dir/all' failed
+	make[1]: *** [modules/stitching/CMakeFiles/opencv_perf_stitching.dir/all] Error 2
+	Makefile:162: recipe for target 'all' failed
+	make: *** [all] Error 2
+
+This is usually a problem with not having enough memory. If, like me, you're using a virtual Linux machine, then the solution is simply increasing the available memory. If not, then try not having multi-threaded compilation (don't use ``make -j`` option).
