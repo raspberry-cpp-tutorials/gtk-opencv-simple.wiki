@@ -75,13 +75,13 @@ cd opencv-4.0.1
 mkdir build
 cd build
 cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=OFF -DCMAKE_INSTALL_PREFIX=/usr/local ..
-make -j4  # Number of processors. Don't use more that you computer has.
+make -j2  # Number of processors. Don't use more that you computer has.
 ```
 
 Go for a walk; this takes ages. If process breaks, you can launch again by just retyping:
 
 ```Bash
-make -j4
+make -j2
 ```
 
 When compilation is done, complete the installation:
@@ -185,3 +185,5 @@ If you get an error like the following:
 	make: *** [all] Error 2
 
 This is usually a problem with not having enough memory. If, like me, you're using a virtual Linux machine, then the solution is simply increasing the available memory. If not, then try not having multi-threaded compilation (don't use ``make -j`` option).
+
+Se more about this issue: https://github.com/opencv/opencv/issues/8552
