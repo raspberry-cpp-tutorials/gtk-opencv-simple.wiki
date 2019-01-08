@@ -56,9 +56,8 @@ Type=application
 
 The <code>Path</code> key is the root folder for the application, when accessing files by a relative path.
 
-- See more about syntax here: [<a href="https://specifications.freedesktop.org/desktop-entry-spec/latest/ar01s06.html" rel="nofollow"></a>
-- See original explanation here: <a href="https://www.raspberrypi.org/forums/viewtopic.php?t=18968" rel="nofollow"></a>
-
+- See more about syntax here: https://specifications.freedesktop.org/desktop-entry-spec/latest/ar01s06.html
+- See original explanation here: https://www.raspberrypi.org/forums/viewtopic.php?t=18968
 
 # Avoid console blanking
 Console blanking affects you if you're using ssh to execute commands. If, for some time, you don't type anything
@@ -95,8 +94,9 @@ When <code>hdmi_force_hotplug</code> is set to 0, the system will use composite 
 _Raspberry_ will still use the HDMI monitor if it is connected during boot sequence.
 
 See more about this:
-* Original article: [Force Rasperry Pi output to composite video instead of HDMI](https://bhavyanshu.me/tutorials/force-raspberry-pi-output-to-composite-video-instead-of-hdmi/03/03/2014)* Official doc: [Configure composite video](https://www.raspberrypi.org/documentation/configuration/config-txt/video.md)* More official: [Configuring the Rasperry Pi](https://www.raspberrypi.org/documentation/configuration/config-txt/README.md)
-
+- Original article: [Force Rasperry Pi output to composite video instead of HDMI](https://bhavyanshu.me/tutorials/force-raspberry-pi-output-to-composite-video-instead-of-hdmi/03/03/2014)
+- Official doc: [Configure composite video](https://www.raspberrypi.org/documentation/configuration/config-txt/video.md)
+- More official: [Configuring the Rasperry Pi](https://www.raspberrypi.org/documentation/configuration/config-txt/README.md)
 
 # Troubleshooting
 I hope you don't need this section.
