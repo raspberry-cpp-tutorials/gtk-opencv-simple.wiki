@@ -74,7 +74,7 @@ Prepare and compile:
 cd opencv-4.0.1
 mkdir build
 cd build
-cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local ..
+cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=OFF -DCMAKE_INSTALL_PREFIX=/usr/local ..
 make -j4  # Number of processors. Don't use more that you computer has.
 ```
 
