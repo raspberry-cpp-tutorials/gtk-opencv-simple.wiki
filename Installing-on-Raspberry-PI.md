@@ -1,8 +1,12 @@
-<h1>Installing on _Raspberry Pi_</h1>
+Assuming that you have a newly installed Raspberry PI, this is what you need to do:
 
-Last but not least, you need to install the project on a _Raspberry Pi_.
+- Activate the camera
+- Enable V4L2
+- Install development tooling
+- Set up the autorun, avoid blank console and idle screen
+- If you're using a FPV emitter, enabling composite video out.
 
-## Activate camera
+# Activate camera
 The easiest way is to do it from the desktop:
 <ol>* _Raspberry_ --&gt; _Preferences_* Open _Interfaces_ tab.* _Enable_ the _Camera_
 
@@ -13,7 +17,7 @@ $ raspistill -f -t 0
 
 You should be able to see images from camera. Exit with _Ctrl+C_.
 
-## Driver v4L2
+# Driver v4L2
 In _Raspberry_, the v4L2 driver offers the standard interface to the camera that _OpenCV_ needs to capture images. The driver is installed by default, but not active. To activate it:
 
 <pre>
@@ -27,10 +31,10 @@ If the device <code>/dev/vide0</code> is present, it means that the driver is ac
 bcm2835-v4l2
 </pre>
 
-## Install tooling
+# Install tooling
 To be able to download and build the project, you need the same tooling as in your development platform: _Git_, _Cmake_, _pkg-config_ and the libraries _Gtk_ and _OpenCV_. To install them, follow the procedure for the _Linux_ environment, in this same article.
 
-## Autorun
+# Autorun
 You may want _Raspberry Pi_ to launch your application at startup. The easiest way I found to auto-run a GUI application in Raspberry is to create a desktop file in the <code>autostart</code> directory. In a brand new installation, this directory doesn't exist and you need to create it:
 
 <pre>
@@ -54,7 +58,7 @@ The <code>Path</code> key is the root folder for the application, when accessing
  * See original explanation here: <a href="https://www.raspberrypi.org/forums/viewtopic.php?t=18968" rel="nofollow"></a>
 
 
-## Avoid console blanking
+# Avoid console blanking
 Console blanking affects you if you're using ssh to execute commands. If, for some time, you don't type anything
 in the console, it will close. 
 
@@ -62,7 +66,7 @@ To avoid it, edit file <code>/boot/cmdline.txt</code> and append the paramter <c
 
 See original explanation here: https://www.raspberrypi.org/documentation/configuration/screensaver.md
 
-## Avoid idle screen
+# Avoid idle screen
 Display-only applications, will typically have no user interaction, so screen may go idle leaving you in the dark. To prevent this, the simplest approach is to install a screen saver and then configure it to NOT run:
 
 <pre>
@@ -71,7 +75,7 @@ $ sudo apt-get install xscreensaver
 
 After this, screensaver application is in _Preferences_, in desktop menu. Use the appropriate options to prevent screen saver.
 
-## Enabling composite video out
+# Enabling composite video out
 If you're placing the Raspberry on board of some mobile device with a [FPV transmitter](https://www.propwashed.com/fpv-video-transmitter-buyers-guide/), you probably want to use the Analog Video Out. Edit the <code>/boot/config.txt</code> file and modify the entries as following:
 
 <pre>
