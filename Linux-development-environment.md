@@ -172,6 +172,7 @@ q                     # Quit gdb
 - https://github.com/Valloric/YouCompleteMe#linux-64-bit
 - https://github.com/scrooloose/nerdtree
 - https://github.com/octol/vim-cpp-enhanced-highlight
+- https://github.com/thinca/vim-localrc
 
 For example:
 - Use ``set exrc`` to make _Vim_ to load the ``.vimrc`` configuration file from the current folder.
