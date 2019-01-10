@@ -166,6 +166,17 @@ s                     # Step into
 c                     # To continue the program
 q                     # Quit gdb 
 ```
+
+# Configure _Vim_ as an IDE
+- http://www.alexeyshmalko.com/2014/using-vim-as-c-cpp-ide/
+- https://github.com/Valloric/YouCompleteMe#linux-64-bit
+- https://github.com/scrooloose/nerdtree
+- https://github.com/octol/vim-cpp-enhanced-highlight
+
+For example:
+- Use ``set exrc`` to make _Vim_ to load the ``.vimrc`` configuration file from the current folder.
+- Use ``set secure`` (see https://vi.stackexchange.com/questions/5055/why-is-set-exrc-dangerous)
+
 # troubleshooting
 
 ## Segmentation fault while compiling.
