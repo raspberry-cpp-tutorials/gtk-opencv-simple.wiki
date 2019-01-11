@@ -178,6 +178,23 @@ For example:
 - Use ``set exrc`` to make _Vim_ to load the ``.vimrc`` configuration file from the current folder.
 - Use ``set secure`` (see https://vi.stackexchange.com/questions/5055/why-is-set-exrc-dangerous)
 
+In the ``src`` folder, create a ``.vimrc`` file. This will be like a workspace configuration. In it, place:
+
+```vimrc
+set path+=src/**10
+autocmd vimenter * NERDTreeVCS
+```
+
+To open include file:
+- gf : Open it.
+- C-W f : Open it in a separate tab.
+- C-W v : Open current file in a vertical split. Then you can gf to jump to the include file.
+
+
+Create a symlink from the ``src`` folder to the ``compile_commands.json``:
+
+    ln -s build/compile_commands.json compile_commands.json
+
 # troubleshooting
 
 ## Segmentation fault while compiling.
