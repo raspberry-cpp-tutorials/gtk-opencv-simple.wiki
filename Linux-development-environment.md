@@ -173,6 +173,7 @@ q                     # Quit gdb
 - https://github.com/scrooloose/nerdtree
 - https://github.com/octol/vim-cpp-enhanced-highlight
 - https://github.com/thinca/vim-localrc
+- https://vimawesome.com/plugin/conque-gdb
 
 For example:
 - Use ``set exrc`` to make _Vim_ to load the ``.vimrc`` configuration file from the current folder.
@@ -190,10 +191,24 @@ To open include file:
 - C-W f : Open it in a separate tab.
 - C-W v : Open current file in a vertical split. Then you can gf to jump to the include file.
 
+To go back after opening an include file:
+- gf : Open an include file.
+- Ctrl + O : Brings you back to the previous file.
+- Ctrl + I : If you're back from a file, then jumps into the next file.
+- _The mnemonic would be O = OUT, I = IN => Ctrl - O brings you out, Ctrl brings you in. If every jump is like going through a door, that is_. (comment by kronn in https://stackoverflow.com/questions/133626/how-do-you-return-from-gf-in-vim)
 
 Create a symlink from the ``src`` folder to the ``compile_commands.json``:
 
     ln -s build/compile_commands.json compile_commands.json
+
+To compile and run using vim and conque:
+- Edit files as you wish.
+- When you want to compile, or perform any other task:
+  - Ctrl Z - Pauses Vim, and you're back to the command line.
+  - Do whatever.
+  - ``fg`` command reopens Vim at the exact point where you left it.
+  - See more ways here: https://stackoverflow.com/questions/1236563/how-do-i-run-a-terminal-inside-of-vim
+  
 
 # troubleshooting
 
