@@ -227,15 +227,11 @@ To compile and run using vim and conque:
   - Here you have some commands: https://www.cs.rochester.edu/~nelson/courses/csc_173/review/gdb.html
   - Like any other Vim window, ``[I]`` let's you type, and ``[esc]`` gets you back in Vim command mode.
 
-# troubleshooting
+# Configure core dumps
 
-## No core dumps
-This was driving me nuts. Like the poor Davidea explains in his post, https://stackoverflow.com/questions/13122480/core-dump-apport-no-crash-report, there was something wrong in my application that produced a segmentation fault, the core was allegedly dumped, but nowhere to be found.
+Usually _Linux_ distributions save a core dump file whenever an application crashes. However, there are multiple elements that may difficult you finding the core files.
 
-See here about configuring core dumping:
-- http://www.brendangregg.com/blog/2016-08-09/gdb-example-ncurses.html
-
-Verify that user limits for core:
+The first step is setting the maximum size of the core file with ``ulimit -c``. If it is 0, then core dumping is disabled:
 
 ```bash
 ulimit -c
@@ -245,7 +241,82 @@ ulimit -c
 > unlimited
 ```
 
-See more about that: https://www.akadia.com/services/ora_enable_core.html
+Then you need to check ``core_pattern`` configuration file to verify where, and under what name, the core files are dumped:
+
+```bash
+cat /proc/sys/kernel/core_pattern
+```
+
+Here you may find different situations:
+- You find a _apport_ configuration like this:
+  - ``|/usr/share/apport/apport %p %s %c %d %P``
+  - The pipe ``|`` means that the content of the core file is sent to an application.
+  - _Apport_ is used, among others, by _Ubuntu_ to send crash reports to the authors of the applications installed via ``apt-get``. As a consequence of its main goal, _Apport_ just ignores crash reports of user applications like the one you're trying to develop and debug.
+- Or you find a relative path and file name.
+- Or you find an absolute path and file name.
+
+Depending on your preference, you can either configure _Apport_ not to ignore your core dumps, or save directly the core dumps without using another application.
+
+## Configure _Apport_
+
+To configure _Apport_ not to ignore crash reports of user applications, create configuration file called ``settings`` in folder ``~/.config/apport``. Most probably, the folder ``.config`` already exists, but you will need to create the ``apport`` folder:
+
+```bash
+cd ~/.config
+mkdir apport
+cd apport
+vim settings
+```
+The content of the _Apport_ settings file is the following:
+
+```config
+[main]
+unpackaged:true
+```
+
+Next time you have a core dump, you can use ``apport-cli``, and then option ``[K]`` to locate it:
+
+```bash
+> (rascapp:12147): GLib-CRITICAL **: 18:02:14.510: Source ID 17 was not found when attempting to remove it
+> Segmentation fault (core dumped)
+apport-cli
+>
+>*** Send problem report to the developers?
+>
+>After the problem report has been sent, please fill out the form in the
+automatically opened web browser.
+>
+> What would you like to do? Your options are:
+>   S: Send report (9.1 MB)
+>   V: View report
+>   K: Keep report file for sending later or copying to somewhere else
+>   I: Cancel and ignore future crashes of this program version
+>   C: Cancel
+> Please choose (S/V/K/I/C): K
+> Problem report file: /var/crash/_home_xxx_Documents_gtk-opencv-patterns_build_app_rascapp.1001.crash
+```
+
+## Save core dumps in a file
+
+/settings
+More information about this topic:
+
+- http://www.brendangregg.com/blog/2016-08-09/gdb-example-ncurses.html
+- https://wiki.ubuntu.com/Apport
+- https://superuser.com/questions/849099/where-does-ubuntu-14-04-drop-core-files
+- https://stackoverflow.com/questions/13122480/core-dump-apport-no-crash-report
+
+# troubleshooting
+
+## core file size: cannot modify limit
+Depending on your Linux distribution, you may find the following error when you modify the maximum core file size:
+
+```
+-bash: ulimit: core file size: cannot modify limit: Operation not permitted
+```
+
+The following article helps you to properly configure this limit:
+- https://www.akadia.com/services/ora_enable_core.html
 
 ## Segmentation fault while compiling.
 If you get an error like the following:
