@@ -245,6 +245,8 @@ ulimit -c
 > unlimited
 ```
 
+See more about that: https://www.akadia.com/services/ora_enable_core.html
+
 ## Segmentation fault while compiling.
 If you get an error like the following:
 
