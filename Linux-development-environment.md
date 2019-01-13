@@ -201,16 +201,49 @@ Create a symlink from the ``src`` folder to the ``compile_commands.json``:
 
     ln -s build/compile_commands.json compile_commands.json
 
+To set up formatting:
+- Read this: https://www.cs.ubc.ca/~goyal/tips/vim-advanced/chapter04.txt
+- In ``.vimrc``, add following elements:
+
+```
+set path+=src/**10              " For 'gf', looks in current folder, and up to 10 level of sub-sub-folders
+set hidden                      " For 'gf', let's you go to next file without requiring to save current.                 
+set cindent shiftwidth=4        " In C/C++, size of the tabulation increase each time you have a {
+set tabstop=4                   " In all files, size of the Tab
+set expandtab                   " Use spaces instead of Tab
+autocmd vimenter * NERDTreeVCS  " Automatically opens NERDTree
+```
+
 To compile and run using vim and conque:
 - Edit files as you wish.
 - When you want to compile, or perform any other task:
   - Ctrl Z - Pauses Vim, and you're back to the command line.
-  - Do whatever.
+  - Do whatever, but ``make``
   - ``fg`` command reopens Vim at the exact point where you left it.
   - See more ways here: https://stackoverflow.com/questions/1236563/how-do-i-run-a-terminal-inside-of-vim
-  
+- From _Vim_, type:
+  - ``:ConqueGDB build/rascapp`` - The path may vary
+- From Gdb:
+  - Here you have some commands: https://www.cs.rochester.edu/~nelson/courses/csc_173/review/gdb.html
+  - Like any other Vim window, ``[I]`` let's you type, and ``[esc]`` gets you back in Vim command mode.
 
 # troubleshooting
+
+## No core dumps
+This was driving me nuts. Like the poor Davidea explains in his post, https://stackoverflow.com/questions/13122480/core-dump-apport-no-crash-report, there was something wrong in my application that produced a segmentation fault, the core was allegedly dumped, but nowhere to be found.
+
+See here about configuring core dumping:
+- http://www.brendangregg.com/blog/2016-08-09/gdb-example-ncurses.html
+
+Verify that user limits for core:
+
+```bash
+ulimit -c
+> 0
+ulimit -c unlimited
+ulimit -c
+> unlimited
+```
 
 ## Segmentation fault while compiling.
 If you get an error like the following:
