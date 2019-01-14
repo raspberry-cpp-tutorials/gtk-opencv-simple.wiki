@@ -168,12 +168,13 @@ q                     # Quit gdb
 ```
 
 # Configure _Vim_ as an IDE
-- http://www.alexeyshmalko.com/2014/using-vim-as-c-cpp-ide/
-- https://github.com/Valloric/YouCompleteMe#linux-64-bit
+I like to use the following plugin:
+- (YouCompleteMe)[https://github.com/Valloric/YouCompleteMe#linux-64-bit] provides excellent autocompletion with a reasonable set up. 
 - https://github.com/scrooloose/nerdtree
 - https://github.com/octol/vim-cpp-enhanced-highlight
-- https://github.com/thinca/vim-localrc
 - https://vimawesome.com/plugin/conque-gdb
+
+I also like to be able to set 
 
 For example:
 - Use ``set exrc`` to make _Vim_ to load the ``.vimrc`` configuration file from the current folder.
