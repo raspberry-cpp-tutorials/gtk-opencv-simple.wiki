@@ -168,13 +168,20 @@ q                     # Quit gdb
 ```
 
 # Configure _Vim_ as an IDE
-I like to use the following plugin:
-- (YouCompleteMe)[https://github.com/Valloric/YouCompleteMe#linux-64-bit] provides excellent autocompletion with a reasonable set up. 
-- https://github.com/scrooloose/nerdtree
-- https://github.com/octol/vim-cpp-enhanced-highlight
-- https://vimawesome.com/plugin/conque-gdb
+I like to use the following plugins:
+- (https://github.com/Valloric/YouCompleteMe#linux-64-bit)[YouCompleteMe] provides excellent autocompletion with a reasonable set up. 
+- https://github.com/scrooloose/nerdtree - To have a folder tree on your left side. It really helps you to navigate.
+- https://github.com/octol/vim-cpp-enhanced-highlight - A somewhat better c++ syntax highlight.
+- https://vimawesome.com/plugin/conque-gdb - To embed a gdb window in Vim. Of all th
 
 I also like to be able to set 
+
+To complete _YouCompleteMeInstallation_:
+```bash
+sudo apt install build-essential cmake python3-dev
+cd ~/.vim/bundle/YouCompleteMe
+python3 install.py --clang-completer
+```
 
 For example:
 - Use ``set exrc`` to make _Vim_ to load the ``.vimrc`` configuration file from the current folder.
