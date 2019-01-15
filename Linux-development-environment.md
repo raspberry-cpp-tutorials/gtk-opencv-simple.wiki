@@ -38,7 +38,23 @@ You will need it to compile _OpenCV_, so you better install it now:
 sudo apt-get install cmake
 ```
 
+# Gtkmm
+
+_Gtkmm_ is the _Gtk_ for _C++_:
+
+```Bash
+sudo apt-get install libgtkmm-3.0-dev
+```
+
+To check if the library is available as a dependency:
+
+```Bash
+pkg-config --list-all | grep gtkmm
+gtkmm-3.0                      gtkmm - C++ binding for the GTK+ toolkit
+```
+
 # OpenCV
+Be sure to install _Gtk3_ *before* compiling _OpenCV_. If you don't, the _CMake_ configuration links to _Gtk2_, and ends up in conflict as this project uses _Gtk3_. 
 
 As a prerequisite, you need to have the following libraries from _apt-get_:
 
@@ -107,22 +123,7 @@ rm -rf opencv-3.4.1
 rm 3.4.1.zip
 ```
 
-### Gtkmm
-
-_Gtkmm_ is the _Gtk_ for _C++_:
-
-```Bash
-sudo apt-get install libgtkmm-3.0-dev
-```
-
-To check if the library is available as a dependency:
-
-```Bash
-pkg-config --list-all | grep gtkmm
-gtkmm-3.0                      gtkmm - C++ binding for the GTK+ toolkit
-```
-
-### Git
+# Git
 
 To install _Git_:
 
@@ -234,6 +235,10 @@ To compile and run using vim and conque:
 - From Gdb:
   - Here you have some commands: https://www.cs.rochester.edu/~nelson/courses/csc_173/review/gdb.html
   - Like any other Vim window, ``[I]`` let's you type, and ``[esc]`` gets you back in Vim command mode.
+
+# Git requires your credentials every single time
+
+https://stackoverflow.com/questions/11403407/git-asks-for-username-every-time-i-push
 
 # Configure core dumps
 
