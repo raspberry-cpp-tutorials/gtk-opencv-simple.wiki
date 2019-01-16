@@ -339,6 +339,13 @@ gdb app/rascapp core.rascapp.19936
 ```
 
 ## Using core dumps
+When opening _gdb_ with a core dump you need to be very sure that is has be produced with the exact same application you're loading. When you're developing, you change your application several times per minute and you don't always remember. So, if possible, recompile, relaunch, reproduce the crash, and then open it with _gdb_.
+
+- ``where`` shows the stack trace. It informs you in what method the fault happened, plus which method called it, and which method called the method which called, etc. As crashes may occur in a library, you have to look for the first entry where it is your code.
+- ``frame n`` navigates to the nth entry of the stack trace. ``where`` displays a number besides each entry of the stack trace.
+
+See more about _gdb_ commands here:
+- https://www.cs.rochester.edu/~nelson/courses/csc_173/review/gdb.html
 
 /settings
 More information about this topic:
