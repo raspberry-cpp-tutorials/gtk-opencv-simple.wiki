@@ -1,0 +1,94 @@
+# Why?
+Fortunately, most of the time you don't need it. I did (and still do) most of my development with a _Gdk_ library installed from binaries with _brew_, _apt-get_ or _pacman_. But, sooner or later you're going into some kind of unsolvable mystery and you will need to debug through _Gdk_ code to understand it. If this moment comes, here is the procedure, tested by myself on a _Linux Ubuntu_ distribution.
+
+# Official procedure
+The official procedure is described in the official web site:
+
+- https://developer.gnome.org/gtkmm-tutorial/stable/chapter-working-with-source.html.en
+- https://developer.gnome.org/jhbuild/unstable/
+
+# Install _JHBuild_
+
+Before compiling _Gdk_ you need to install _JHBuild_:
+
+> JHBbuild is a tool designed to ease building collections of source packages, called “modules” [...] 
+> JHBuild is not intended as a replacement for the distribution's package management system. Instead, it makes it easy to build software into a separate install prefix without interfering with the rest of the system.
+> (From the [official introduction](https://developer.gnome.org/jhbuild/unstable/introduction.html.en))
+
+This is the command sequence to install _JHBuild_ :
+
+```bash
+sudo apt-get install yelp-tools
+git clone https://github.com/GNOME/jhbuild
+cd jhbuild
+./autogen.sh
+make
+make install
+```
+
+Verify that ``jhbuild`` script is indeed in folder ``~/.local/bin``:
+
+```bash
+ls -la ~/.local/bin/
+```
+
+And verify that ``$HOME/.local/bin`` is indeed in the path variable by editing the ``.profile`` file:
+
+```bash
+vim ~/.profile
+```
+
+The content of the file should contain something like:
+```
+# set PATH so it includes user's private bin directories
+PATH="$HOME/bin:$HOME/.local/bin:$PATH"
+```
+
+# Set up _JHBuild_
+
+Again, this comes from official documentation; extract ``.jhbuildrc`` from the examples folder, and edit it:
+
+```bash
+cp examples/sample.jhbuildrc ~/.jhbuildrc
+vim ~/.jhbuildrc
+```
+
+The two concerned lines are the ``moduleset`` and ``modules``, and should look like:
+
+```
+moduleset = 'gnome-suites-core-deps-3.22'
+modules = [ 'gtkmm' ]
+```
+To establish the exact version number (mine is 3.22), verify the version number that _cmake_ displays when you build your compilation folder.
+
+# Installing and Using the git version of gtkmm
+
+As per documentation, run the bootstrap and the sanity check:
+
+```bash
+jhbuild bootstrap
+jhbuild sanitycheck
+```
+
+# Troubleshooting
+
+## Errors at sanity check
+
+```
+Could not find DocBook XML DTD V4.1.2 in XML catalog (usually part of package 'docbook-xsl')
+Could not find DocBook XSL Stylesheets in XML catalog (usually part of package 'docbook-xsl')
+flex not found
+bison not found
+python-gobject not found
+dbus-python not found
+```
+
+To solve (mind the inversion of ``python-dbus`` package name):
+
+```
+sudo apt-get install docbook-xsl
+sudo apt-get install flex
+sudo apt-get install bison 
+sudo apt-get install python-gobject
+sudo apt-get install python-dbus
+```
