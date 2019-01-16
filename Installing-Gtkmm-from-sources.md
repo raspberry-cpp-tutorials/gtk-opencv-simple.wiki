@@ -70,6 +70,15 @@ jhbuild bootstrap
 jhbuild sanitycheck
 ```
 
+Then you can install dependencies. For that, _JHBuild_ needs the help of _apt-file_, so you have to install it first:
+
+```bash
+sudo apt-get install apt-file
+$ sudo apt-file update
+$ jhbuild sysdeps --install
+```
+
+
 # Troubleshooting
 
 ## Errors at sanity check
@@ -91,4 +100,12 @@ sudo apt-get install flex
 sudo apt-get install bison 
 sudo apt-get install python-gobject
 sudo apt-get install python-dbus
+```
+
+## _JHBuild_ requires some sign in
+
+```
+fatal: unable to update url base from redirection:
+  asked for: https://git.gnome.org/browse/libsigcplusplus/info/refs?service=git-upload-pack
+   redirect: https://gitlab.gnome.org/users/sign_in
 ```
