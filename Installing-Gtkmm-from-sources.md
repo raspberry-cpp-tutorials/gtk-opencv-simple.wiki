@@ -108,4 +108,12 @@ sudo apt-get install python-dbus
 fatal: unable to update url base from redirection:
   asked for: https://git.gnome.org/browse/libsigcplusplus/info/refs?service=git-upload-pack
    redirect: https://gitlab.gnome.org/users/sign_in
+*** Error during phase checkout of libsigcplusplus: ########## Error running git clone https://git.gnome.org/browse/libsigcplusplus -b libsigc++-2-10 *** [2/21]
+
+  [1] Rerun phase checkout
+  [2] Ignore error and continue to configure
+  [3] Give up on module
+  [4] Start shell
+  [5] Reload configuration
+  [6] Go to phase "wipe directory and start over"
 ```
