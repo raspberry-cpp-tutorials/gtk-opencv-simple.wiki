@@ -2,10 +2,14 @@
 Fortunately, most of the time you don't need it. I did (and still do) most of my development with a _Gdk_ library installed from binaries with _brew_, _apt-get_ or _pacman_. But, sooner or later you're going into some kind of unsolvable mystery and you will need to debug through _Gdk_ code to understand it. If this moment comes, here is the procedure, tested by myself on a _Linux Ubuntu_ distribution.
 
 # Official procedure
-The official procedure is described in the official web site:
+To build _Gdk_, and any other _Gnome_ project, from sources, you better use the _JHBuild_ tool, which takes care of retrieving the dependencies (and there are a lot). So, before compiling _Gdk_, you need to install _JHBuild_:
 
-- https://developer.gnome.org/gtkmm-tutorial/stable/chapter-working-with-source.html.en
-- https://developer.gnome.org/jhbuild/unstable/
+The official procedure is described in the official web sites:
+
+- Official procedure to install _JHBuild_:
+  - https://wiki.gnome.org/Projects/Jhbuild/Introduction
+- Describes the specifics of building _Gtkmm_, but it is slightly outdated concerning the installation and configuration of _JHbuild_:
+  - https://developer.gnome.org/gtkmm-tutorial/stable/chapter-working-with-source.html.en
 
 # Install _JHBuild_
 
