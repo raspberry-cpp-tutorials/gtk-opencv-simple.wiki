@@ -97,6 +97,19 @@ $ jhbuild sysdeps --install
 
 # Troubleshooting
 
+## ``jhbuild`` command is not available after ``make install``
+Following above instructions, you just did a ``make install``, but the ``jhbuild`` command is unknown:
+
+```bash
+jhbuild
+> Command 'jhbuild' not found, but can be installed with:
+> sudo apt install jhbuild
+```
+
+I assume that you already verified that ``$HOME/.local/bin`` is indeed in the path variable by editing the ``.profile`` file, as described above.
+
+Another cause could be the terminal application that you're using is not configured to run commands as a login shell, in which it would not load the ``~/.profile`` file. Check this by looking something similar to <<Run command as a login shell>> in the preferences.
+
 ## Errors at sanity check
 
 ```
