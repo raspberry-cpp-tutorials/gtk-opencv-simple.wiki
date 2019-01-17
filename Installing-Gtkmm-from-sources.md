@@ -77,7 +77,7 @@ modules = [ 'gtkmm' ]
 ```
 To establish the exact version number (mine is 3.22), verify the version number that _cmake_ displays when you build your compilation folder.
 
-# Installing and Using the git version of gtkmm
+# Installing and using the git version of gtkmm
 
 As per documentation, run the bootstrap and the sanity check:
 
@@ -86,14 +86,11 @@ jhbuild bootstrap
 jhbuild sanitycheck
 ```
 
-Then you can install dependencies. For that, _JHBuild_ needs the help of _apt-file_, so you have to install it first:
+Then you can install dependencies:
 
 ```bash
-sudo apt-get install apt-file
-$ sudo apt-file update
 $ jhbuild sysdeps --install
 ```
-
 
 # Troubleshooting
 
