@@ -58,6 +58,11 @@ You will need it to compile _OpenCV_, so you better install it now:
 ```Bash
 sudo apt-get install cmake
 ```
+To verify that _CMake_ is installed correctly:
+
+```Bash
+cmake --version
+```
 
 # OpenCV
 Be sure to install _Gtk3_ *before* compiling _OpenCV_. If you don't, the _CMake_ configuration links to _Gtk2_, and ends up in conflict as this project uses _Gtk3_. 
