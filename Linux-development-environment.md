@@ -122,7 +122,7 @@ To check if the library is available as a dependency:
 
 ```Bash
 pkg-config --list-all | grep opencv
-&gt; opencv                         OpenCV - Open Source Computer Vision Library
+> opencv                         OpenCV - Open Source Computer Vision Library
 ```
 
 You can now delete the sources folder; you don't need it any more:
