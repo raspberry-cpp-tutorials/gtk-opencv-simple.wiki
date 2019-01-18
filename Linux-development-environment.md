@@ -30,12 +30,10 @@ sudo apt-get update
 sudo apt-get install pkg-config
 ```
 
-# CMake
-
-You will need it to compile _OpenCV_, so you better install it now:
+To verify the installation, and seeing a list with all available packages:
 
 ```Bash
-sudo apt-get install cmake
+pkg-config --list-all
 ```
 
 # Gtkmm
@@ -51,6 +49,14 @@ To check if the library is available as a dependency:
 ```Bash
 pkg-config --list-all | grep gtkmm
 gtkmm-3.0                      gtkmm - C++ binding for the GTK+ toolkit
+```
+
+# CMake
+
+You will need it to compile _OpenCV_, so you better install it now:
+
+```Bash
+sudo apt-get install cmake
 ```
 
 # OpenCV
