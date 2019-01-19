@@ -251,7 +251,7 @@ To compile and run using vim and conque:
 By default, _Git_ doesn't store your credentials, so you need to type them over and over each time you ``push`` something. It is secure, but annoying. _Git_ offers a set of ``credential-store`` commands to control how and when you have to log in:
 
 * ``git config credential-helper store`` - Stores your credentials once for all, in a file called ``~/.git-credentials``. It is very comfortable, but a security issue because the file is not encrypted.
-* ``git config credential-helper "cache --timeout 7200" - Caches your credentials for the specified amount of seconds (here it is 2 hours). Afterwards, or when you close your session, your credentials are forgotten.
+* ``git config credential-helper "cache --timeout 7200"`` - Caches your credentials for the specified amount of seconds (here it is 2 hours). Afterwards, or when you close your session, your credentials are forgotten.
 * ``git config --unset credential-helper`` - Removes the credential configuration. Don't forget to manually remove ``~/.git-credentials``.
 
 I personally prefer the cache solution, as it is safer and already quite painless.
