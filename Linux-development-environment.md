@@ -1,11 +1,14 @@
 To write this part, my initial intention after installing a fresh _Ubuntu_ distribution was to set up any well known IDE and click around until I could compile, debug and run the project. Boy, was I not naive! Several days later, I have had discarded _Clion_ because it is a paying application, I had unsuccessfully tried _Code::Blocks_, _Eclipse_, and lost my patience before trying _Qt Builder_ -- yet, I have not been able to find an acceptable IDE to just do the basic stuff with reasonable simplicity. And then I found this [Stack Oveflow question «C++ IDE for Linux?»](https://stackoverflow.com/questions/24109/c-ide-for-linux) where accepted and most voted answer states that _«UNIX is an IDE. All of it»_.
 
+After further investigations I found out that [Sublime Text](https://www.sublimetext.com/docs/3/linux_repositories.html) is a popular editor, although real hardcore geeks will only deign speak to you if you can [configure Vim to be an IDE](https://coderoncode.com/tools/2017/04/16/vim-the-perfect-ide.html). As for a debugger, you have _gdb_ at your disposal, the straight from the seventies, pre user interface, bare bones, 8x8 pixel black and white font, command line debugger. Yes, it seems bleak. But, you know, I am the proud owner of a Mac, and if you hate yourself enough to keep using _Linux_ then it is not my problem. And I hope you enjoy the pain.
+
+Inevitably came the day when I had to fix a bug that manifested itself only in _Linux_ and _Raspberry Pi_, and I had to go through it. At first I couldn't understand how is it possible that _Linux_, the one environment preferred by developers, has no decent IDE. Then I configured properly my _Vim_. Then I found my way with _gdb_. And I started liking it. 
+
+It took me 7 days to move from feral hate to 
+
 # C++ - Linux is an IDE
 
-Let's accept that in Linux we are not going to get a fancy IDE and content ourselves with a text editor. Two popular choices are:
-
- * [Sublime Text](https://www.sublimetext.com/docs/3/linux_repositories.html)
- * Real hardcore geeks can [configure Vim to be an IDE](https://coderoncode.com/tools/2017/04/16/vim-the-perfect-ide.html).
+Let's accept that in Linux we are not going to get a fancy IDE and content ourselves with a text editor. A very  
 
 The tool to debug code is _gdb_. It seems bleak, but you can actually do quite a job with it. Have a look on those videos:
 
