@@ -467,4 +467,17 @@ Se more about this issue: https://github.com/opencv/opencv/issues/8552
 The complete line, visible at the bottom of the _Vim_ window says:
 - NoExtraConfDetected: No .ycm_extra_conf.py file detected, so no compile flags are available. Thus no semantic support for C/C++/ObjC/ObjC++
 
-To fix this you need to have the ``
+To fix this you need to have the ``compile_commands.json`` file in your ``build`` folder, plus a link to it from the source folder. Add the following lines in your main ``CMakeLists.txt`` file:
+
+```cmake
+...
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+...
+```
+
+After that, you may need to delete and recreate your ``build`` folder (see above for more indications). Then, create a symlink from the ``src`` folder into the ``build/compile_commands.json`` file:
+
+```bash
+ln -s build/compile_commands.json compile_commands.json
+```
+You should be good with all that.
