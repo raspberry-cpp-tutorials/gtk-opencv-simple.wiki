@@ -183,9 +183,9 @@ I use the following plugins:
 The _Vim_ configuration is in a ``.vimrc`` file in your home folder. Open it with ``vim ~/.vimrc``. Add the following content:
 
 ```Vim
-set nocompatible              " be iMproved, required by Vundle
-filetype off                  " Vim makes cache for filetype plugins from runtimepath. 
-                              " So if vundle changes runtimepath, it must reset before calling
+set nocompatible              " be iMproved, required by Vundle.
+filetype off                  " Vim makes cache for filetype plugins from runtime path. 
+                              " If vundle changes runtime path it must reset before calling
 
 " set the runtime path to include Vundle and initialize
 set rtp+=~/.vim/bundle/Vundle.vim
@@ -195,14 +195,17 @@ Plugin 'Valloric/YouCompleteMe'
 Plugin 'scrooloose/nerdtree'
 Plugin 'octol/vim-cpp-enhanced-highlight'
 Plugin 'Conque-GDB'
-call vundle#end()            " required
-filetype plugin indent on    " Restore filetype autodetection deactivated above
-syntax on                    " Syntax highlighting
+call vundle#end()            " Place rest of configuration below this line.
+filetype plugin indent on    " Restore filetype autodetection deactivated above.
+syntax on                    " Syntax highlighting.
 
-set exrc                     " Load the .vimrc from current folder
-set secure                   " Prevent security issues from exrc
+set exrc                     " Load the .vimrc from current folder.
+set secure                   " Prevent security issues from exrc.
 ```
 
+The ``exrc`` option makes _Vim_ to load local ``.vimrc`` files, so you can further configure for a particular folder. It is handy to add the file at the [project root](https://github.com/raspberry-cpp-tutorials/gtk-opencv-simple) , so it behaves like a workspace configuration.
+
+ 
 To complete _YouCompleteMeInstallation_:
 ```bash
 sudo apt install build-essential cmake python3-dev
