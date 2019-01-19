@@ -4,32 +4,40 @@ After further investigations I found out that [Sublime Text](https://www.sublime
 
 Inevitably came the day when I had to fix a bug that manifested itself only in _Linux_ and _Raspberry Pi_, and I had to go through it. At first I couldn't understand how is it possible that _Linux_, the one environment preferred by developers, has no decent IDE. Then I configured properly my _Vim_. Then I found my way with _gdb_. And I started liking it. 
 
-It took me 7 days to move from feral hate to 
+It took me 7 days to evolve from feral hate to feeling comfortable. Then I fixed my bug and went back to _Xcode_... and I liked it less. Some days later, I configured _Vim_ in my Mac just as described below.
 
-# C++ - Linux is an IDE
+# Install develop tools
 
-Let's accept that in Linux we are not going to get a fancy IDE and content ourselves with a text editor. A very  
+First things first, you need to install your development environment to fetch, build and launch the project.
 
-The tool to debug code is _gdb_. It seems bleak, but you can actually do quite a job with it. Have a look on those videos:
+## apt-get
 
- * [C Programming in Linux Tutorial #056 - GDB debugger (1/2)](https://www.youtube.com/watch?v=rlN3XI8kuhI)
- * [Quick Intro to gdb](https://www.youtube.com/watch?v=xQ0ONbt-qPs)
- * [CppCon 2015: Greg Law " Give me 15 minutes &amp; I'll change your view of GDB"](https://www.youtube.com/watch?v=PorfLSr3DDI)
- * [Hitchhikers guide to the gdb](http://apoorvaj.io/hitchhikers-guide-to-the-gdb.html)
+This is the official package manager of _Debian_ spin-off distributions like _Ubuntu_ or _Raspbian_. Most popular applications are distributed through it and it is most usually pre-installed. 
 
-
-In the first step, a little bit below, I will give short specific instructions for compiling with debug symbols, and debug the programs with _gdb_.
-
-# apt-get
-
-This is the official package manager of most _Linux_ distribution. Most popular applications are distributed through it and it is most usually pre-installed.
-
-# pkg-config
-
-In a linux distribution, there is the highest chance that _pkg-config_ is already installed. Anyway, you can give it a try; should it be already installed it will just tell you:
+It is a good practice to update and upgrade it before installing more stuff:
 
 ```Bash
 sudo apt-get update
+sudo apt-get upgrade
+sudo apt-get autoremove
+sudo apt-get clean
+```
+
+Commands:
+- ``update`` - Updates the package lists for upgrades for packages that need upgrading, as well as new packages that have just come to the repositories.
+- ``upgrade`` - Fetches new versions of packages existing on the machine if _apt_ knows about these new versions by way of the previous .``update`` command
+- ``autoremove`` - removes unused dependencies, packages which were installed by other packeges but which are no longer needed by your system.
+- ``clean`` - removes all the packages in the _apt_ cache
+
+See more about this:
+- https://raymii.org/s/tutorials/Debian-apt-get-dpkg-packages-cleanup-commands.html
+- https://askubuntu.com/questions/222348/what-does-sudo-apt-get-update-do
+
+# pkg-config
+
+In a _Linux_ distribution there is the highest chance that _pkg-config_ is already installed. Still, you better be sure; should it be already installed it will just tell you:
+
+```Bash
 sudo apt-get install pkg-config
 ```
 
@@ -121,13 +129,6 @@ sudo make install
 sudo ldconfig
 ```
 
-To check if the library is available as a dependency:
-
-```Bash
-pkg-config --list-all | grep opencv
-> opencv                         OpenCV - Open Source Computer Vision Library
-```
-
 You can now delete the sources folder; you don't need it any more:
 
 ```Bash
@@ -152,7 +153,7 @@ git --version
 > git version 2.7.4
 ```
 
-## Launching application in Linux
+# Launching application in Linux
 
 Clone the example project, configure it with [debug symbols](https://bytefreaks.net/programming-2/cc-how-do-you-set-gdb-debug-flag-g-with-cmake), and build it:
 
@@ -165,6 +166,20 @@ cd build
 cmake -DCMAKE_BUILD_TYPE=Debug ../src
 make
 ```
+# C++ - Linux is an IDE
+
+Let's accept that in Linux we are not going to get a fancy IDE and content ourselves with a text editor. A very  
+
+The tool to debug code is _gdb_. It seems bleak, but you can actually do quite a job with it. Have a look on those videos:
+
+ * [C Programming in Linux Tutorial #056 - GDB debugger (1/2)](https://www.youtube.com/watch?v=rlN3XI8kuhI)
+ * [Quick Intro to gdb](https://www.youtube.com/watch?v=xQ0ONbt-qPs)
+ * [CppCon 2015: Greg Law " Give me 15 minutes &amp; I'll change your view of GDB"](https://www.youtube.com/watch?v=PorfLSr3DDI)
+ * [Hitchhikers guide to the gdb](http://apoorvaj.io/hitchhikers-guide-to-the-gdb.html)
+
+
+In the first step, a little bit below, I will give short specific instructions for compiling with debug symbols, and debug the programs with _gdb_.
+
 
 To debug with _gdb_, assuming that you're still in <code>build</code> folder:
 
