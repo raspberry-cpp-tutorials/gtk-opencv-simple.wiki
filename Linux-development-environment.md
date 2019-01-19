@@ -33,7 +33,7 @@ See more about this:
 - https://raymii.org/s/tutorials/Debian-apt-get-dpkg-packages-cleanup-commands.html
 - https://askubuntu.com/questions/222348/what-does-sudo-apt-get-update-do
 
-# pkg-config
+## pkg-config
 
 In a _Linux_ distribution there is the highest chance that _pkg-config_ is already installed. Still, you better be sure; should it be already installed it will just tell you:
 
@@ -47,7 +47,7 @@ To verify the installation, and seeing a list with all available packages:
 pkg-config --list-all
 ```
 
-# Gtkmm
+## Gtkmm
 
 _Gtkmm_ is the _Gtk_ for _C++_:
 
@@ -62,7 +62,7 @@ pkg-config --list-all | grep gtkmm
 gtkmm-3.0                      gtkmm - C++ binding for the GTK+ toolkit
 ```
 
-# CMake
+## CMake
 
 You will need it to compile _OpenCV_, so you better install it now:
 
@@ -75,7 +75,7 @@ To verify that _CMake_ is installed correctly:
 cmake --version
 ```
 
-# OpenCV
+## OpenCV
 Be sure to install _Gtk3_ *before* compiling _OpenCV_. If you don't, the _CMake_ configuration links to _Gtk2_, and ends up in conflict as this project uses _Gtk3_. 
 
 As a prerequisite, you need to have the following libraries from _apt-get_:
@@ -138,7 +138,7 @@ rm -rf opencv-3.4.1
 rm 3.4.1.zip
 ```
 
-# Git
+## Git
 
 To install _Git_:
 
@@ -155,56 +155,53 @@ git --version
 
 # Launching application in Linux
 
-Clone the example project, configure it with [debug symbols](https://bytefreaks.net/programming-2/cc-how-do-you-set-gdb-debug-flag-g-with-cmake), and build it:
+Clone the example project (if needed, replace the URL in the ``git clone`` command with the project of your choice), configure it with [debug symbols](https://bytefreaks.net/programming-2/cc-how-do-you-set-gdb-debug-flag-g-with-cmake), build it, and launch it. 
 
 ```Bash
 cd go-to-your-working-folder
-git clone https://github.com/cpp-tutorial/raspberry-cpp-gtk-opencv.git
-cd raspberry-cpp-gtk-opencv
+git clone https://github.com/raspberry-cpp-tutorials/gtk-opencv-simple.git
+cd gtk-opencv-simple.git
 mkdir build
 cd build
 cmake -DCMAKE_BUILD_TYPE=Debug ../src
 make
+./rascapp
 ```
+
 # C++ - Linux is an IDE
 
-Let's accept that in Linux we are not going to get a fancy IDE and content ourselves with a text editor. A very  
+Let's accept, no, let's embrace that Linux is and IDE, and let's make the most out of it.
 
-The tool to debug code is _gdb_. It seems bleak, but you can actually do quite a job with it. Have a look on those videos:
+## Configure _Vim_
+I use the following plugins:
+- [Vundle](https://github.com/VundleVim/Vundle.vim) - The mother of all _Vim_ plugins, the one that lets you install the others.
+- [YouCompleteMe](https://github.com/Valloric/YouCompleteMe#linux-64-bit) - Provides excellent auto-completion with a reasonable set up and also instant compilation. This is the plugin that makes _Vim_ as good as any IDE.  
+- [NERDTree](https://github.com/scrooloose/nerdtree) - To have a folder tree on your left side. It helps you to navigate, create new folders and files, and have a general view of your project. 
+- [CPP enhanced highlight](https://github.com/octol/vim-cpp-enhanced-highlight) - A somewhat better c++ syntax highlight.
+- [ConqueGdb](https://vimawesome.com/plugin/conque-gdb) - To embed a _gdb_ window in Vim. It shows the position of your breakpoints and current execution cursor on your source code.
 
- * [C Programming in Linux Tutorial #056 - GDB debugger (1/2)](https://www.youtube.com/watch?v=rlN3XI8kuhI)
- * [Quick Intro to gdb](https://www.youtube.com/watch?v=xQ0ONbt-qPs)
- * [CppCon 2015: Greg Law " Give me 15 minutes &amp; I'll change your view of GDB"](https://www.youtube.com/watch?v=PorfLSr3DDI)
- * [Hitchhikers guide to the gdb](http://apoorvaj.io/hitchhikers-guide-to-the-gdb.html)
+The _Vim_ configuration is in a ``.vimrc`` file in your home folder. Open it with ``vim ~/.vimrc``. Add the following content:
 
+```Vim
+set nocompatible              " be iMproved, required by Vundle
+filetype off                  " Vim makes cache for filetype plugins from runtimepath. 
+                              " So if vundle changes runtimepath, it must reset before calling
 
-In the first step, a little bit below, I will give short specific instructions for compiling with debug symbols, and debug the programs with _gdb_.
+" set the runtime path to include Vundle and initialize
+set rtp+=~/.vim/bundle/Vundle.vim
+call vundle#begin()
+Plugin 'VundleVim/Vundle.vim'
+Plugin 'Valloric/YouCompleteMe'
+Plugin 'scrooloose/nerdtree'
+Plugin 'octol/vim-cpp-enhanced-highlight'
+Plugin 'Conque-GDB'
+call vundle#end()            " required
+filetype plugin indent on    " Restore filetype autodetection deactivated above
+syntax on                    " Syntax highlighting
 
-
-To debug with _gdb_, assuming that you're still in <code>build</code> folder:
-
+set exrc                     " Load the .vimrc from current folder
+set secure                   " Prevent security issues from exrc
 ```
-gdb ./rascapp
-[Now you're in gdb]
-b main-window.cpp:10  # Place a break-point on line 10 of this file.
-run                   # Run the program. It will stop at the break point.
-where                 # It will show the stack trace
-list                  # It will show some context.
-print width           # Displays the value of this variable
-n                     # Step over
-s                     # Step into
-c                     # To continue the program
-q                     # Quit gdb 
-```
-
-# Configure _Vim_ as an IDE
-I like to use the following plugins:
-- (https://github.com/Valloric/YouCompleteMe#linux-64-bit)[YouCompleteMe] provides excellent autocompletion with a reasonable set up. 
-- https://github.com/scrooloose/nerdtree - To have a folder tree on your left side. It really helps you to navigate.
-- https://github.com/octol/vim-cpp-enhanced-highlight - A somewhat better c++ syntax highlight.
-- https://vimawesome.com/plugin/conque-gdb - To embed a gdb window in Vim. Of all th
-
-I also like to be able to set 
 
 To complete _YouCompleteMeInstallation_:
 ```bash
@@ -265,7 +262,62 @@ To compile and run using vim and conque:
   - Here you have some commands: https://www.cs.rochester.edu/~nelson/courses/csc_173/review/gdb.html
   - Like any other Vim window, ``[I]`` let's you type, and ``[esc]`` gets you back in Vim command mode.
 
-# Git requires your credentials every single time
+
+## Use _Gdb_
+In the first step, a little bit below, I will give short specific instructions for compiling with debug symbols, and debug the programs with _gdb_.
+
+
+To debug with _gdb_, assuming that you're still in <code>build</code> folder:
+
+```
+gdb ./rascapp
+[Now you're in gdb]
+b main-window.cpp:10  # Place a break-point on line 10 of this file.
+run                   # Run the program. It will stop at the break point.
+where                 # It will show the stack trace
+list                  # It will show some context.
+print width           # Displays the value of this variable
+n                     # Step over
+s                     # Step into
+c                     # To continue the program
+q                     # Quit gdb 
+```
+
+## Using core dumps
+When opening _gdb_ with a core dump you need to be very sure that is has be produced with the exact same application you're loading. When you're developing, you change your application several times per minute and you don't always remember. So, if possible, recompile, relaunch, reproduce the crash, and then open it with _gdb_.
+
+- ``where`` shows the stack trace. It informs you in what method the fault happened, plus which method called it, and which method called the method which called, etc. As crashes may occur in a library, you have to look for the first entry where it is your code.
+- ``frame n`` navigates to the nth entry of the stack trace. ``where`` displays a number besides each entry of the stack trace.
+
+See more about _gdb_ commands here:
+- https://www.cs.rochester.edu/~nelson/courses/csc_173/review/gdb.html
+
+/settings
+More information about this topic:
+
+- http://www.brendangregg.com/blog/2016-08-09/gdb-example-ncurses.html
+- https://wiki.ubuntu.com/Apport
+- https://superuser.com/questions/849099/where-does-ubuntu-14-04-drop-core-files
+- https://stackoverflow.com/questions/13122480/core-dump-apport-no-crash-report
+- https://unix.stackexchange.com/questions/343275/why-is-editing-core-pattern-restricted
+
+
+## Further reading
+
+Here are some pages I liked when I did my research:
+
+ * [C Programming in Linux Tutorial #056 - GDB debugger (1/2)](https://www.youtube.com/watch?v=rlN3XI8kuhI)
+ * [Quick Intro to gdb](https://www.youtube.com/watch?v=xQ0ONbt-qPs)
+ * [CppCon 2015: Greg Law " Give me 15 minutes &amp; I'll change your view of GDB"](https://www.youtube.com/watch?v=PorfLSr3DDI)
+ * [Hitchhikers guide to the gdb](http://apoorvaj.io/hitchhikers-guide-to-the-gdb.html)
+
+
+
+# Troubleshooting
+
+I hope you don't need this section
+
+## Git requires your credentials every single time
 By default, _Git_ doesn't store your credentials, so you need to type them over and over each time you ``push`` something. It is secure, but annoying. _Git_ offers a set of ``credential-store`` commands to control how and when you have to log in:
 
 * ``git config credential.helper store`` - Stores your credentials once for all, in a file called ``~/.git-credentials``. It is very comfortable, but a security issue because the file is not encrypted.
@@ -278,6 +330,7 @@ Read more about this:
 - https://stackoverflow.com/questions/11403407/git-asks-for-username-every-time-i-push
 - https://stackoverflow.com/questions/15381198/remove-credentials-from-git
 
+## No core dump
 # Configure core dumps
 
 Usually _Linux_ distributions save a core dump file whenever an application crashes. However, there are multiple elements that may difficult you finding the core files.
@@ -375,26 +428,6 @@ With the above configuration, when your application has a core dump a file named
 ```bash
 gdb app/rascapp core.rascapp.19936
 ```
-
-## Using core dumps
-When opening _gdb_ with a core dump you need to be very sure that is has be produced with the exact same application you're loading. When you're developing, you change your application several times per minute and you don't always remember. So, if possible, recompile, relaunch, reproduce the crash, and then open it with _gdb_.
-
-- ``where`` shows the stack trace. It informs you in what method the fault happened, plus which method called it, and which method called the method which called, etc. As crashes may occur in a library, you have to look for the first entry where it is your code.
-- ``frame n`` navigates to the nth entry of the stack trace. ``where`` displays a number besides each entry of the stack trace.
-
-See more about _gdb_ commands here:
-- https://www.cs.rochester.edu/~nelson/courses/csc_173/review/gdb.html
-
-/settings
-More information about this topic:
-
-- http://www.brendangregg.com/blog/2016-08-09/gdb-example-ncurses.html
-- https://wiki.ubuntu.com/Apport
-- https://superuser.com/questions/849099/where-does-ubuntu-14-04-drop-core-files
-- https://stackoverflow.com/questions/13122480/core-dump-apport-no-crash-report
-- https://unix.stackexchange.com/questions/343275/why-is-editing-core-pattern-restricted
-
-# troubleshooting
 
 ## core file size: cannot modify limit
 Depending on your Linux distribution, you may find the following error when you modify the maximum core file size:
