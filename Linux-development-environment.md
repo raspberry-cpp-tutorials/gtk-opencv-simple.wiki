@@ -461,3 +461,10 @@ If you get an error like the following:
 This is usually a problem with not having enough memory. If, like me, you're using a virtual Linux machine, then the solution is simply increasing the available memory. If not, then try not having multi-threaded compilation (don't use ``make -j`` option).
 
 Se more about this issue: https://github.com/opencv/opencv/issues/8552
+
+## NoExtraConfDetected: No .ycm_extra_conf.py file detected
+
+The complete line, visible at the bottom of the _Vim_ window says:
+- NoExtraConfDetected: No .ycm_extra_conf.py file detected, so no compile flags are available. Thus no semantic support for C/C++/ObjC/ObjC++
+
+To fix this you need to have the ``
