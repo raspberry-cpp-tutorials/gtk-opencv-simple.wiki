@@ -3,7 +3,7 @@ I believe the lack of IDE in _Linux_ is because of its _Unix_ ancestor:
 > *Unix* is a family of multitasking, multi-user computer operating systems that derive from the original AT&T Unix, development starting in the 1970sUnix systems are characterized by a modular design that is sometimes called the "Unix philosophy". This concept entails that the operating system provides a set of simple tools that each performs a limited, well-defined function, with a unified filesystem (the Unix filesystem) as the main means of communication, and a shell scripting and command language (the Unix shell) to combine the tools to perform complex workflows.
 > See https://en.wikipedia.org/wiki/Unix
 
-As a result, _Linux_ tends to rely on the scripting languages and filesystem to integrate the different tools. If don't know yet how to make yourself comfortable with _Vim_ and _Gdb_, then see how [Linux is an IDE - all of it](Linux-is-an-IDE---all-of-it).
+As a result, _Linux_ tends to rely on the scripting languages and filesystem to integrate the different tools. If don't know yet how to make yourself comfortable with _Vim_ and _Gdb_, then see how [Linux is an IDE (all of it)](Linux-is-an-IDE-(all-of-it)).
 
 # Install develop tools
 
