@@ -43,8 +43,24 @@ set secure                   " Prevent security issues from exrc.
 
 The ``exrc`` option makes _Vim_ to load local ``.vimrc`` files, so you can further configure for a particular folder. It is handy to add the file at the [project root](https://github.com/raspberry-cpp-tutorials/gtk-opencv-simple) , so it behaves like a workspace configuration.
 
- 
-To complete _YouCompleteMeInstallation_:
+## Installing Vundle, and the rest of plugins
+
+The first time you add _Vundle_ in ``~/.vimrc`` you need to manually download from the official repository:
+
+```Bash
+cd ~
+mkdir .vim
+git clone https://github.com/VundleVim/Vundle.vim.git ~/.vim/bundle/Vundle.vim
+```
+
+After that, and for any other plugin that you may add to the ``.vimrc`` file, you have to execute ``:PluginInstall``:
+- Open _Vim_, anywhere.
+- Type the command: ``:PluginInstall``. 
+
+## Complete _YouCompleteMeInstallation_
+
+This plugin needs additional actions to be properly installed:
+
 ```bash
 sudo apt install build-essential cmake python3-dev
 cd ~/.vim/bundle/YouCompleteMe
